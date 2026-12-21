@@ -9,7 +9,9 @@ int     main(int argc, char **argv)
     t_list  *a;
     t_list  *b;
 
+    b = NULL;
     a = NULL;
+    // ft_addback(&b, ft_lstnew(99));
     if (argc <= 1)
     return (0);
     if (!ft_parse(argv, &a, argc))
@@ -17,6 +19,16 @@ int     main(int argc, char **argv)
         printf("Error");
         return (0);
     }
+    pb(&b, &a);
+    pb(&b, &a);
+    pa(&a, &b);
+    pa(&a, &b);
+    while (b)
+    {
+        printf("%d ", *(b->value));
+        b = b->next;
+    }
+    printf("\n");
     while (a)
     {
         printf("%d ", *(a->value));

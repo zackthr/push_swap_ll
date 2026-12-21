@@ -18,5 +18,19 @@ t_list     *ft_lstnew(int value);
 t_list  *ft_lstlast(t_list  *lst);
 void    ft_addback(t_list **lst, t_list *new);
 void    ft_addfront(t_list **lst, t_list *new);
+void    reverse_rotate_operation(t_list **a);
+void    rra(t_list **a);
+void    rrb(t_list **b);
+void    rrr(t_list **a, t_list **b);
+void    rotate_operation(t_list **a);
+void    ra(t_list **a);
+void    rb(t_list **b);
+void    rr(t_list **a, t_list **b);
+void    swap_operation(t_list *stack);
+void    sa(t_list *a);
+void    sb(t_list *b);
+void    ss(t_list *a, t_list *b);
+void    pa(t_list **a, t_list **b);
+void    pb(t_list **b, t_list **a);
 
 #endif

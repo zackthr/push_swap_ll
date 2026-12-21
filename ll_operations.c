@@ -12,6 +12,7 @@ t_list  *ft_lstnew(int value)
         return (NULL);
     node->value = num;
     node->next = NULL;
+    node->previous = NULL;
     return (node);
 }
 
@@ -37,6 +38,8 @@ void    ft_addback(t_list **lst, t_list *new)
     }
     tail = ft_lstlast(*lst);
     tail->next = new;
+    new->next = NULL;
+    new->previous = tail;
 }
 
 void    ft_addfront(t_list **lst, t_list *new)
