@@ -28,9 +28,10 @@ int ft_parse(char **argv, t_list **a, int size)
         sign = 1;
         result = 0;
         j = 0;
-        if (argv[i][j] == '-')
+        if (argv[i][j] == '-' || argv[i][j] == '+')
         {
-            sign = -sign;
+            if (argv[i][j] == '-')
+                sign = -sign;
             j++;
         }
         while (argv[i][j] >= '0' && argv[i][j] <= '9')

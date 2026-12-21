@@ -5,16 +5,23 @@
 #include <stdio.h>
 #include <unistd.h>
 
-typedef struct s_list
+typedef struct  s_list
 {
     int     *value;
+    int     rank;
     struct  s_list    *next;
-    struct  s_list    *previous;    
-}   t_list;
+    struct  s_list    *previous;
+}               t_list;
 
-int ft_isduplicate(int result, t_list *a, int size);
-int ft_parse(char **argv, t_list **a, int size);
-t_list     *ft_lstnew(int value);
+typedef struct  s_stack
+{
+    t_list  *top;
+    t_list  *bottom;
+}               t_stack;
+
+int     ft_isduplicate(int result, t_list *a, int size);
+int     ft_parse(char **argv, t_list **a, int size);
+t_list  *ft_lstnew(int value);
 t_list  *ft_lstlast(t_list  *lst);
 void    ft_addback(t_list **lst, t_list *new);
 void    ft_addfront(t_list **lst, t_list *new);
