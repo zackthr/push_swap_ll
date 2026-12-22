@@ -1,16 +1,22 @@
 #include "push_swap.h"
 
+int *ft_copy(int value)
+{
+    int *copy;
+
+    copy = malloc(sizeof(int));
+    *copy = value;
+    return (copy);
+}
+
 t_list  *ft_lstnew(int value)
 {
     t_list *node;
-    int     *num;
 
-    num = malloc(sizeof(int));
-    *num = value;
     node = malloc(sizeof(t_list));
     if(!node)
         return (NULL);
-    node->value = num;
+    node->value = ft_copy(value);
     node->next = NULL;
     node->previous = NULL;
     return (node);

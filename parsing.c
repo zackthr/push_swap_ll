@@ -42,5 +42,29 @@ int ft_parse(char **argv, t_list **a, int size)
             return (0);
         i++;
     }
+    ft_rank(*a);
     return (1);
+}
+
+void    ft_rank(t_list *a)
+{
+    int rank;
+    t_list  *c;
+    t_list  *d;
+
+    c = a;
+    while (c)
+    {
+        rank = 0;
+        d = a;
+        while (d)
+        {
+            if (*(c->value) > *(d->value))
+                rank++;
+            d = d->next;
+        }
+        printf("rank of %d is %d\n", *(c->value), rank);
+        c->rank = ft_copy(rank);
+        c = c->next;
+    }
 }

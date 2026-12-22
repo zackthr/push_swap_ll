@@ -5,6 +5,8 @@ void    swap_operation(t_list *stack)
     int     *tmp;
     t_list  *next;
 
+    if (!stack || !(stack->next))
+        return ;
     next = stack->next;
     tmp = stack->value;
     stack->value = next->value;

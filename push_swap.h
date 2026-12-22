@@ -8,7 +8,7 @@
 typedef struct  s_list
 {
     int     *value;
-    int     rank;
+    int     *rank;
     struct  s_list    *next;
     struct  s_list    *previous;
 }               t_list;
@@ -22,6 +22,8 @@ typedef struct  s_stack
 float   compute_disorder(t_list *a);
 int     ft_isduplicate(int result, t_list *a, int size);
 int     ft_parse(char **argv, t_list **a, int size);
+void    ft_rank(t_list *a);
+int     *ft_copy(int value);
 t_list  *ft_lstnew(int value);
 t_list  *ft_lstlast(t_list  *lst);
 void    ft_addback(t_list **lst, t_list *new);
