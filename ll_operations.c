@@ -44,9 +44,17 @@ void    ft_addback(t_list **lst, t_list *new)
 
 void    ft_addfront(t_list **lst, t_list *new)
 {
+    t_list  *temp;
+
     if (!lst || !new)
-        return ;
+       return ;
+    if (*lst)
+    {
+        temp = (*lst);
+        temp->previous = new;
+    }
     new->next = *lst;
+    new->previous = NULL;
     *lst = new;
 }
 

@@ -5,6 +5,8 @@ void    rotate_operation(t_list **stack)
     t_list  *tail;
     t_list  *next;
 
+    if (!*stack || !((*stack)->next))
+        return ;
     next = (*stack)->next;
     tail = ft_lstlast(*stack);
     tail->next = *stack;

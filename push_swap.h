@@ -19,6 +19,7 @@ typedef struct  s_stack
     t_list  *bottom;
 }               t_stack;
 
+float   compute_disorder(t_list *a);
 int     ft_isduplicate(int result, t_list *a, int size);
 int     ft_parse(char **argv, t_list **a, int size);
 t_list  *ft_lstnew(int value);
@@ -39,5 +40,6 @@ void    sb(t_list *b);
 void    ss(t_list *a, t_list *b);
 void    pa(t_list **a, t_list **b);
 void    pb(t_list **b, t_list **a);
+void    ft_insertion(t_list **a, t_list **b);
 
 #endif

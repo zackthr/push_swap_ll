@@ -16,19 +16,17 @@ int     main(int argc, char **argv)
     return (0);
     if (!ft_parse(argv, &a, argc))
     {
-        printf("Error");
+        printf("Error\n");
         return (0);
     }
-    pb(&b, &a);
-    pb(&b, &a);
-    pa(&a, &b);
-    pa(&a, &b);
-    while (b)
-    {
-        printf("%d ", *(b->value));
-        b = b->next;
-    }
-    printf("\n");
+    printf("disorder metric: %.2f\n", compute_disorder(a));
+    ft_insertion(&a, &b);
+    // while (b)
+    // {
+    //     printf("%d ", *(b->value));
+    //     b = b->next;
+    // }
+    // printf("\n");
     while (a)
     {
         printf("%d ", *(a->value));
