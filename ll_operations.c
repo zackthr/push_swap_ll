@@ -49,5 +49,15 @@ void    ft_addfront(t_list **lst, t_list *new)
     new->next = *lst;
     *lst = new;
 }
+int     ft_lstsize(t_list *stack)
+{
+    int     size;
 
-
+    size = 0;
+    while(stack)
+    {
+        size++;
+        stack = stack->next;
+    }
+    return (size);
+}

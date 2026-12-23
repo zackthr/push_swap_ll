@@ -1,32 +1,6 @@
 #include "push_swap.h"
 
-int    find_max(t_list *stack)
-{
-    int     max;
-
-    max = *stack->value;
-    while (stack && stack->next)
-    {
-        if (max < *stack->value)
-            max = *stack->value;
-        stack = stack->next;
-    }
-    return (max);
-}
-int     find_min(t_list *stack)
-{
-    int     min;
-
-    min = *stack->value;
-    while (stack && stack->next)
-    {
-        if (min > *stack->value)
-            min = *stack->value;
-        stack = stack->next;
-    }
-    return (min);
-}
-void    chunk_based(t_list *a, t_list *b)
+void    ft_rank(t_list *a)
 {
     t_list      *current;
     t_list      *compare;
@@ -46,7 +20,7 @@ void    chunk_based(t_list *a, t_list *b)
         current = current->next;
     }
 }
-int     square (int n)
+int     ft_square_root(int n)
 {
     int     i;
 
@@ -58,6 +32,10 @@ int     square (int n)
         i++;
     }
     return (0);
+}
+void    chunk_based(t_list *a, t_list *b)
+{
+
 }
 int main ()
 {
@@ -76,10 +54,9 @@ int main ()
 
     i = 0;
     printf("%.2f\n", compute_disorder(a));
-    printf("max = %d\n", find_max(a));
-    printf("min = %d\n", find_min(a));
     printf ("\n<----------------->\n");
-    chunk_based (a, b);
+    printf("%d\n", ft_lstsize(a));
+
     while (a)
     {
         printf("index[%d] = %d\n", i, *(int *)a->value);
@@ -91,6 +68,4 @@ int main ()
     // printf("%d\n", *(int *)a->next->next->value);
     // printf("%d\n", *(int *)a->next->next->value);
     // printf("%d\n", *(int *)a->next->next->value);
-
-
 }

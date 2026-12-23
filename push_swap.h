@@ -40,5 +40,6 @@ void    ss(t_list *a, t_list *b);
 void    pa(t_list **a, t_list **b);
 void    pb(t_list **b, t_list **a);
 float   compute_disorder(t_list *stack);
+int     ft_lstsize(t_list *stack);
 
 #endif
