@@ -53,7 +53,7 @@ int     square (int n)
     i = 0;
     while (i < n)
     {
-        if (i * i = n)
+        if (i * i == n)
             return (i);
         i++;
     }
