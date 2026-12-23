@@ -1,22 +1,5 @@
 #include "push_swap.h"
 
-// void    pa(t_list **a, t_list **b)
-// {
-//     t_list  *node1;
-//     t_list  *node2;
-
-//     node1 = *a;
-//     node2 = *b;
-//     if ((*b)->next)
-//         (*b) = (*b)->next;
-//     (*b)->previous = NULL;
-//     *a = node2;
-//     (*a)->next = node1;
-//     (*a)->previous = NULL;
-//     node1->previous = *a;
-//     write(1, "pa\n", 3);
-// }
-
 void    pa(t_list **a, t_list **b)
 {
     t_list  *node2;

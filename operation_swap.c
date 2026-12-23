@@ -31,15 +31,3 @@ void    ss(t_list *a, t_list *b)
     swap_operation(b);
     write(1, "ss\n", 3);
 }
-
-// int main()
-// {
-//     t_list  *head;
-
-//     head = ft_lstnew(10);
-//     head->next = ft_lstnew(20);
-
-//     printf("%d\n", *(head->value));
-//     printf("%d\n", *(head->next->value));
-//     swap_operation(head);
-// }

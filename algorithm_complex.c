@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    ft_radix(t_list **a, t_list **b)
+void    algorithm_radix(t_list **a, t_list **b)
 {
     int     size;
     int     bit_max;

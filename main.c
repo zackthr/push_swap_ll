@@ -16,7 +16,7 @@ int     main(int argc, char **argv)
         return (0);
     }
     disorder = compute_disorder(a);
-    ft_radix(&a, &b);
+    algorithm_range_based(&a, &b);
     // while (b)
     // {
     //     printf("%d ", *(b->value));

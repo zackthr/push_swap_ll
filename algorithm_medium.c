@@ -16,14 +16,10 @@ int ft_offset(int size)
     return (result);
 }
 
-void    ft_range_based(t_list **a, t_list **b)
+void    ft_halfsort(t_list **a, t_list **b, int offset)
 {
-    int max_rank;
-    int offset;
     int i;
-    t_list  *c;
 
-    offset = ft_offset(ft_lstsize(*a));
     i = 0;
     while (*a)
     {
@@ -41,32 +37,49 @@ void    ft_range_based(t_list **a, t_list **b)
         else
             ra(a);
     }
-    while (*b)
+}
+
+void    ft_biggest_rank(t_list *temp, t_list **b, int i)
+{
+    int max_rank;
+
+    max_rank = ft_lstsize(*b) - 1;
+    while (*(temp)->rank != max_rank)
     {
-        max_rank = ft_lstsize(*b) - 1;
-        c = *b;
-        i = 0;
-        while (*(c)->rank != max_rank)
+        temp = temp->next;
+        i++;
+    }
+    if (i < max_rank / 2)
+    {
+        while (i > 0)
         {
-            c = c->next;
+            rb(b);
+            i--;
+        }
+    }
+    else
+    {
+        while (i <= max_rank)
+        {
+            rrb(b);
             i++;
         }
-        if (i < max_rank / 2)
-        {
-            while (i > 0)
-            {
-                rb(b);
-                i--;
-            }
-        }
-        else
-        {
-            while (i <= max_rank)
-            {
-                rrb(b);
-                i++;
-            }
-        }
+    }
+}
+
+void    algorithm_range_based(t_list **a, t_list **b)
+{
+    int offset;
+    int i;
+    t_list  *temp;
+
+    offset = ft_offset(ft_lstsize(*a));
+    ft_halfsort(a, b, offset);    
+    while (*b)
+    {
+        temp = *b;
+        i = 0;
+        ft_biggest_rank(temp, b, i);
         pa(a, b);
     }
 }

@@ -1,6 +1,24 @@
 #include "push_swap.h"
 
-void    ft_insertion(t_list **a, t_list **b)
+void    ft_correct_position(t_list **a, t_list **b, int size, int r)
+{
+    int i;
+
+    i = 0;
+    while (i < size - r)
+    {
+        rb(b);
+        i++;
+    }
+    pb(b, a);
+    while (i > 0)
+    {
+        rrb(b);
+        i--;
+    }
+}
+
+void    algorithm_insertion(t_list **a, t_list **b)
 {
     t_list  *last;
     int size;
@@ -19,17 +37,7 @@ void    ft_insertion(t_list **a, t_list **b)
             r++;
             last = last->previous;
         }
-        while (i < size - r)
-        {
-            rb(b);
-            i++;
-        }
-        pb(b, a);
-        while (i > 0)
-        {
-            rrb(b);
-            i--;
-        }
+        ft_correct_position(a, b, size, r);
         size++;
     }
     while (size > 0)
