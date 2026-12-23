@@ -51,5 +51,6 @@ void    ft_insertion(t_list **a, t_list **b);
 int     ft_sqrt(int num);
 int     ft_offset(int size);
 void    ft_range_based(t_list **a, t_list **b);
+void    ft_radix(t_list **a, t_list **b);
 
 #endif

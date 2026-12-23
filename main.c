@@ -4,6 +4,7 @@ int     main(int argc, char **argv)
 {
     t_list  *a;
     t_list  *b;
+    float   disorder;
 
     b = NULL;
     a = NULL;
@@ -14,14 +15,15 @@ int     main(int argc, char **argv)
         printf("Error\n");
         return (0);
     }
-    printf("disorder metric: %.2f\n", compute_disorder(a));
-    ft_range_based(&a, &b);
+    disorder = compute_disorder(a);
+    ft_radix(&a, &b);
     // while (b)
     // {
     //     printf("%d ", *(b->value));
     //     b = b->next;
     // }
     // printf("\n");
+    printf("disorder metric: %.2f\n", disorder);
     while (a)
     {
         printf("%d ", *(a->value));
