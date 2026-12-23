@@ -22,6 +22,6 @@ float compute_disorder(t_list *a)
     }
     if (total_pairs == 0)
         return (0.0);
-    return ((float)mistakes / (float)total_pairs);
+    return ((float)mistakes / total_pairs);
 }
 

@@ -15,7 +15,7 @@ int     main(int argc, char **argv)
         return (0);
     }
     printf("disorder metric: %.2f\n", compute_disorder(a));
-    ft_insertion(&a, &b);
+    ft_range_based(&a, &b);
     // while (b)
     // {
     //     printf("%d ", *(b->value));

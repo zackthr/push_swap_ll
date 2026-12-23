@@ -1,12 +1,18 @@
 #include "push_swap.h"
 
-int *ft_copy(int value)
+int     ft_lstsize(t_list *stack)
 {
-    int *copy;
+    int size;
 
-    copy = malloc(sizeof(int));
-    *copy = value;
-    return (copy);
+    if (!stack)
+        return (0);
+    size = 0;
+    while (stack)
+    {
+        size++;
+        stack = stack->next;
+    }
+    return (size);
 }
 
 t_list  *ft_lstnew(int value)

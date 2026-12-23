@@ -63,7 +63,7 @@ void    ft_rank(t_list *a)
                 rank++;
             d = d->next;
         }
-        printf("rank of %d is %d\n", *(c->value), rank);
+        // printf("rank of %d is %d\n", *(c->value), rank);
         c->rank = ft_copy(rank);
         c = c->next;
     }

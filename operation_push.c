@@ -44,33 +44,3 @@ void    pb(t_list **b, t_list **a)
         node2->previous = NULL;
     write(1, "pb\n", 3);
 }
-
-// void    pb(t_list **b, t_list **a)
-// {
-//     t_list  *head_b;
-//     t_list  *head_a;
-
-//     head_b = *b;
-//     head_a = *a;
-//     if (!*b)
-//     {
-//         if ((*a)->next)
-//             (*a) = (*a)->next;
-            
-//         (*a)->previous = NULL;
-//         *b = head_a;
-//         (*b)->next = NULL;
-//         (*b)->previous = NULL;
-//     }
-//     else
-//     {
-//         if ((*a)->next)
-//             (*a) = (*a)->next;
-//         (*a)->previous = NULL;
-//         *b = head_a;
-//         (*b)->next = head_b;
-//         (*b)->previous = NULL;
-//         head_b->previous = *b;
-//     }
-//     write(1, "pb\n", 3);
-// }
