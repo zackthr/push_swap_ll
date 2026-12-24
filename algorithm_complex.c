@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    algorithm_radix(t_list **a, t_list **b)
+void    algorithm_radix(t_list **a, t_list **b, t_count *count)
 {
     int     size;
     int     bit_max;
@@ -18,13 +18,13 @@ void    algorithm_radix(t_list **a, t_list **b)
         while (i > 0)
         {
             if ((((*(*a)->rank) >> bit) & 1) != 0)
-                ra(a);
+                ra(a, count);
             else
-                pb(b, a);
+                pb(b, a, count);
             i--;
         }
         while (*b)
-            pa(a, b);
+            pa(a, b, count);
         bit++;
     }
 }

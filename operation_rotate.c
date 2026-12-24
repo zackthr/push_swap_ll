@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    rotate_operation(t_list **stack)
+void    rotate_operation(t_list **stack, t_count *count)
 {
     t_list  *tail;
     t_list  *next;
@@ -14,23 +14,27 @@ void    rotate_operation(t_list **stack)
     (*stack)->next = NULL;
     *stack = next;
     next->previous = NULL;
+    count->total++;
 }
 
-void    ra(t_list **a)
+void    ra(t_list **a, t_count *count)
 {
-    rotate_operation(a);
+    rotate_operation(a, count);
+    count->ra++;
     write(1, "ra\n", 3);
 }
 
-void    rb(t_list **b)
+void    rb(t_list **b, t_count *count)
 {
-    rotate_operation(b);
+    rotate_operation(b, count);
+    count->rb++;
     write(1, "rb\n", 3);
 }
 
-void    rr(t_list **a, t_list **b)
+void    rr(t_list **a, t_list **b, t_count *count)
 {
-    rotate_operation(a);
-    rotate_operation(b);
+    rotate_operation(a, count);
+    rotate_operation(b, count);
+    count->rr++;
     write(1, "rr\n", 3);
 }

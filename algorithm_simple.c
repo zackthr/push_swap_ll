@@ -1,31 +1,31 @@
 #include "push_swap.h"
 
-void    ft_correct_position(t_list **a, t_list **b, int size, int r)
+void    ft_correct_position(t_list **a, t_list **b, int size, int r, t_count *count)
 {
     int i;
 
     i = 0;
     while (i < size - r)
     {
-        rb(b);
+        rb(b, count);
         i++;
     }
-    pb(b, a);
+    pb(b, a, count);
     while (i > 0)
     {
-        rrb(b);
+        rrb(b, count);
         i--;
     }
 }
 
-void    algorithm_insertion(t_list **a, t_list **b)
+void    algorithm_insertion(t_list **a, t_list **b, t_count *count)
 {
     t_list  *last;
     int size;
     int r;
     int i;
 
-    pb(b, a);
+    pb(b, a, count);
     size = 1;
     i = 0;
     while (*a)
@@ -37,12 +37,12 @@ void    algorithm_insertion(t_list **a, t_list **b)
             r++;
             last = last->previous;
         }
-        ft_correct_position(a, b, size, r);
+        ft_correct_position(a, b, size, r, count);
         size++;
     }
     while (size > 0)
     {
-        pa(a, b);
+        pa(a, b, count);
         size--;   
     }
 }

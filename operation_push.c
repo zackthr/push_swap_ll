@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    pa(t_list **a, t_list **b)
+void    pa(t_list **a, t_list **b, t_count *count)
 {
     t_list  *node2;
 
@@ -11,10 +11,12 @@ void    pa(t_list **a, t_list **b)
     *b = node2;
     if (node2)
         node2->previous = NULL;
+    count->pa++;
+    count->total++;
     write(1, "pa\n", 3);
 }
 
-void    pb(t_list **b, t_list **a)
+void    pb(t_list **b, t_list **a, t_count *count)
 {
     t_list  *node2;
 
@@ -25,5 +27,7 @@ void    pb(t_list **b, t_list **a)
     *a = node2;
     if (node2)
         node2->previous = NULL;
+    count->pb++;
+    count->total++;
     write(1, "pb\n", 3);
 }
