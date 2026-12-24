@@ -18,16 +18,19 @@ void    ft_correct_position(t_list **a, t_list **b, int size, int r, t_count *co
     }
 }
 
-void    algorithm_insertion(t_list **a, t_list **b, t_count *count)
+void    algorithm_insertion(t_list **a, t_list **b, t_count *count, float disorder)
 {
     t_list  *last;
     int size;
     int r;
-    int i;
 
+    if (ft_lstsize(*a) == 3)
+    {
+        ft_three_sort(a, count, disorder);
+        return ;
+    }
     pb(b, a, count);
     size = 1;
-    i = 0;
     while (*a)
     {
         last = ft_lstlast(*b);

@@ -77,12 +77,13 @@ void    rra(t_list **a, t_count *count);
 void    rrb(t_list **b, t_count *count);
 void    rrr(t_list **a, t_list **b, t_count *count);
 
-void    algorithm_insertion(t_list **a, t_list **b, t_count *count);
+void    algorithm_insertion(t_list **a, t_list **b, t_count *count, float disorder);
 void    ft_correct_position(t_list **a, t_list **b, int size, int r, t_count *count);
 int     ft_offset(int size);
 void    ft_halfsort(t_list **a, t_list **b, int offset, t_count *count);
 void    ft_biggest_rank(t_list *temp, t_list **b, int i, int *max_rank, t_count *count);
-void    algorithm_range_based(t_list **a, t_list **b, t_count *count);
-void    algorithm_radix(t_list **a, t_list **b, t_count *count);
+void    algorithm_range_based(t_list **a, t_list **b, t_count *count, float disorder);
+void    algorithm_radix(t_list **a, t_list **b, t_count *count, float disorder);
+void    ft_three_sort(t_list **a, t_count *count, float disorder);
 
 #endif
