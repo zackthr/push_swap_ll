@@ -5,6 +5,7 @@ void    reverse_rotate_operation(t_list **stack, t_count *count)
     t_list  *tail;
     t_list  *head;
 
+    count->total++;
     if (!*stack || !((*stack)->next))
         return ;
     head = *stack;
@@ -14,7 +15,6 @@ void    reverse_rotate_operation(t_list **stack, t_count *count)
     tail->next = *stack;
     *stack = tail;
     tail->previous = NULL;
-    count->total++;
 }
 
 void    rra(t_list **a, t_count *count)
@@ -35,6 +35,7 @@ void    rrr(t_list **a, t_list **b, t_count *count)
 {
     reverse_rotate_operation(a, count);
     reverse_rotate_operation(b, count);
+    count->total--;
     count->rrr++;
     write(1, "rrr\n", 4);
 }

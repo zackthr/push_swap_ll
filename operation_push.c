@@ -4,6 +4,7 @@ void    pa(t_list **a, t_list **b, t_count *count)
 {
     t_list  *node2;
 
+    count->total++;
     if (!*b)
         return ;
     node2 = (*b)->next;
@@ -12,7 +13,6 @@ void    pa(t_list **a, t_list **b, t_count *count)
     if (node2)
         node2->previous = NULL;
     count->pa++;
-    count->total++;
     write(1, "pa\n", 3);
 }
 
@@ -20,6 +20,7 @@ void    pb(t_list **b, t_list **a, t_count *count)
 {
     t_list  *node2;
 
+    count->total++;
     if (!*a)
         return ;
     node2 = (*a)->next;
@@ -28,6 +29,5 @@ void    pb(t_list **b, t_list **a, t_count *count)
     if (node2)
         node2->previous = NULL;
     count->pb++;
-    count->total++;
     write(1, "pb\n", 3);
 }

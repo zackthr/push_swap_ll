@@ -6,21 +6,16 @@ int     main(int argc, char **argv)
     t_list  *b;
     t_count count;
     t_info  flag;
-    float   disorder;
 
-    b = NULL;
-    a = NULL;
-    count = ft_struct_iniliaze();
+    ft_struct_initialize(&a, &b, &count, &flag);
     if (argc <= 1)
-    return (0);
-    if (!ft_parse(argv, &a, argc))
+        return (0);
+    if (!ft_parse(&a, &flag, argv, argc))
     {
         printf("Error\n");
         return (0);
     }
-    disorder = compute_disorder(a);
-    algorithm_range_based(&a, &b, &count);
-    ft_bench((disorder * 10000), count);
+    ft_push_swap(&a, &b, &count, &flag);
     while (a)
     {
         printf("%d ", *(a->value));

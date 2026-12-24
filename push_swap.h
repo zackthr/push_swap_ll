@@ -13,19 +13,14 @@ typedef struct  s_list
     struct  s_list    *previous;
 }               t_list;
 
-typedef struct  s_stack
-{
-    t_list  *top;
-    t_list  *bottom;
-}               t_stack;
-
 typedef struct s_info
 {
-    char    *flag;
-    int     is_duplicate;
-    int     flag_duplicate;
-    int     bench;
-    int     bench_duplicate;
+    int simple;
+    int medium;
+    int complex;
+    int adaptive;
+    int bench;
+    int flag_duplicate;
 }               t_info;
 
 typedef struct s_count
@@ -44,14 +39,22 @@ typedef struct s_count
     int total;
 }               t_count;
 
+void    ft_push_swap(t_list **a, t_list **b, t_count *count, t_info *flag);
+void    ft_chose_algorithm(t_list **a, t_list **b, t_count *count, t_info *flag, float disorder);
+
 float   compute_disorder(t_list *a);
-void    ft_bench(int disorder, t_count count);
+void    ft_bench(int disorder, t_count *count, t_info *flag);
+void    ft_bench_adaptive(t_info *flag);
 
 int     ft_isduplicate(int result, t_list *a, int size);
-int     ft_parse(char **argv, t_list **a, int size);
+int     ft_atoi(char *arg, t_list **a, int size);
+int     ft_flag(char *argv, t_info *flag);
+int     ft_flag_check(char  *str1, char *str2, t_info *flag);
+int     ft_parse(t_list **a, t_info *flag, char **argv, int size);
+
 int     *ft_copy(int value);
-t_count ft_struct_iniliaze(void);
 void    ft_rank(t_list *a);
+void    ft_struct_initialize(t_list **a, t_list **b, t_count *count, t_info *flag);
 
 int     ft_lstsize(t_list *stack);
 t_list  *ft_lstnew(int value);

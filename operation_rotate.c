@@ -5,6 +5,7 @@ void    rotate_operation(t_list **stack, t_count *count)
     t_list  *tail;
     t_list  *next;
 
+    count->total++;
     if (!*stack || !((*stack)->next))
         return ;
     next = (*stack)->next;
@@ -14,7 +15,6 @@ void    rotate_operation(t_list **stack, t_count *count)
     (*stack)->next = NULL;
     *stack = next;
     next->previous = NULL;
-    count->total++;
 }
 
 void    ra(t_list **a, t_count *count)
@@ -35,6 +35,7 @@ void    rr(t_list **a, t_list **b, t_count *count)
 {
     rotate_operation(a, count);
     rotate_operation(b, count);
+    count->total--;
     count->rr++;
     write(1, "rr\n", 3);
 }
