@@ -1,4 +1,4 @@
-/* #include "push_swap.h"
+#include "push_swap.h"
 
 int     main(int argc, char **argv)
 {
@@ -13,7 +13,7 @@ int     main(int argc, char **argv)
     a = NULL;
     // ft_addback(&b, ft_lstnew(99));
     if (argc <= 1)
-    return (0);
+        return (0);
     if (!ft_parse(argv, &a, argc))
     {
         printf("Error");
@@ -35,4 +35,4 @@ int     main(int argc, char **argv)
         a = a->next;
     }
     return (0);
-} */
+}
