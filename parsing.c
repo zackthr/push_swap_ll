@@ -65,7 +65,7 @@ int    ft_flag_check(char  *str1, char *str2, t_info *flag)
 
     if (!str1 && !str2)
     {
-        if (flag->flag_duplicate == 2 || flag->bench == 2)
+        if (flag->flag_duplicate >= 2 || flag->bench >= 2)
             return (-1);
         return (1);
     }

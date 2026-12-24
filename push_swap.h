@@ -2,8 +2,8 @@
 # define PUSH_SWAP_H
 
 #include <stdlib.h>
-#include <stdio.h>
 #include <unistd.h>
+#include "ft_printf.h"
 
 typedef struct  s_list
 {
@@ -85,5 +85,8 @@ void    ft_biggest_rank(t_list *temp, t_list **b, int i, int *max_rank, t_count 
 void    algorithm_range_based(t_list **a, t_list **b, t_count *count, float disorder);
 void    algorithm_radix(t_list **a, t_list **b, t_count *count, float disorder);
 void    ft_three_sort(t_list **a, t_count *count, float disorder);
+
+int     ft_square_root(int n);
+void    chunk_based(t_list **a, t_list **b, t_count *count);
 
 #endif

@@ -1,4 +1,5 @@
 #include "push_swap.h"
+#include "ft_printf.h"
 
 int     main(int argc, char **argv)
 {
@@ -13,7 +14,7 @@ int     main(int argc, char **argv)
         return (0);
     if (!ft_parse(&a, &flag, argv, argc))
     {
-        printf("Error\n");
+        write(1, "Error\n", 6);
         return (0);
     }
     disorder = compute_disorder(a);

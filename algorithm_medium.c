@@ -18,21 +18,21 @@ int ft_offset(int size)
 
 void    ft_halfsort(t_list **a, t_list **b, int offset, t_count *count)
 {
-    int i;
+    int size_b;
 
-    i = 0;
+    size_b = 0;
     while (*a)
     {
-        if (*((*a)->rank) <= i)
+        if (*((*a)->rank) <= size_b)
         {
             pb(b, a, count);
-            i++;
+            size_b++;
             rb(b, count);
         }
-        else if (*((*a)->rank) <= i + offset)
+        else if (*((*a)->rank) <= size_b + offset)
         {
             pb(b, a, count);
-            i++;
+            size_b++;
         }
         else
             ra(a, count);
