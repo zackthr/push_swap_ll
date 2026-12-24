@@ -6,7 +6,7 @@ ARFLAGS = rcs
 
 SRCS = operation_push.c operation_rotate.c operation_rerotate.c operation_swap.c \
 		parsing.c disorder_metric.c algorithm_simple.c ll_operations.c utils.c \
-		algorithm_medium.c algorithm_complex.c bench.c
+		algorithm_medium.c algorithm_complex.c bench.c push_swap.c
 
 OBJS = $(SRCS:.c=.o)
 

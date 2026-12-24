@@ -8,7 +8,7 @@ void    ft_bench(int disorder, t_count *c, t_info *flag)
     num1 = disorder / 100;
     num2 = ((disorder / 10) % 10) * 10 + (disorder % 10);
     printf("disorder: %d.%d%%\n", num1, num2);
-    if (flag->adaptive == 2)
+    if (flag->adaptive > 0)
         ft_bench_adaptive(flag);
     else if (flag->simple == 2)
         printf("strategy: Simple / O(nˆ2)\n");

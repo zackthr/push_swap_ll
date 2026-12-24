@@ -39,7 +39,7 @@ typedef struct s_count
     int total;
 }               t_count;
 
-void    ft_push_swap(t_list **a, t_list **b, t_count *count, t_info *flag);
+void    ft_push_swap(t_list **a, t_list **b, t_count *count, t_info *flag, float disorder);
 void    ft_chose_algorithm(t_list **a, t_list **b, t_count *count, t_info *flag, float disorder);
 
 float   compute_disorder(t_list *a);
