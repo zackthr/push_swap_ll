@@ -25,17 +25,37 @@ int     ft_square_root(int n)
     int     i;
 
     i = 0;
-    while (i < n)
-    {
-        if (i * i == n)
-            return (i);
+    while ((i + 1) * (i + 1) <= n)
         i++;
-    }
-    return (0);
+    return (i);
 }
 void    chunk_based(t_list *a, t_list *b)
 {
+    int     list_size;
+    int     chunk_size;
+    int     ecs; // each chunk size
+    int     min;
+    int     max;
+    int     i;
 
+    list_size = ft_lstsize(a);
+    chunk_size = ft_square_root(list_size);
+    ecs = list_size / chunk_size;
+    i = 0;
+    
+    while (i < chunk_size)
+    {
+        min = i * ecs;
+        max = min + ecs - 1;
+        while (min < max)
+        {
+            if (a->rank >= min && a->rank <= max)
+                pb(&a, &b);
+            else
+                ra(&a, &b);
+        }
+        i++;
+    }
 }
 int main ()
 {
