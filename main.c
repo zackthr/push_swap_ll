@@ -1,38 +1,36 @@
-/* #include "push_swap.h"
+#include "push_swap.h"
+#include <stdio.h>
 
-int     main(int argc, char **argv)
+int main ()
 {
-    int i;
-    int n1;
-    int n2;
-    int n3;    
+
     t_list  *a;
     t_list  *b;
+    int     i;
 
     b = NULL;
-    a = NULL;
-    // ft_addback(&b, ft_lstnew(99));
-    if (argc <= 1)
-    return (0);
-    if (!ft_parse(argv, &a, argc))
-    {
-        printf("Error");
-        return (0);
-    }
+    a = ft_lstnew(8);
+    ft_addback(&a, ft_lstnew(9));
+    ft_addback(&a, ft_lstnew(15));
+    ft_addback(&a, ft_lstnew(1));
+    ft_addback(&a, ft_lstnew(14));
+    ft_addback(&a, ft_lstnew(2));
+
+    i = 0;
+    printf("%.2f\n", compute_disorder(a));
+    printf ("\n<----------------->\n");
+    printf("%d\n", ft_lstsize(a));
     pb(&b, &a);
-    pb(&b, &a);
-    pa(&a, &b);
-    pa(&a, &b);
-    while (b)
-    {
-        printf("%d ", *(b->value));
-        b = b->next;
-    }
-    printf("\n");
+    //printf("%d\n", *b->value);
     while (a)
     {
-        printf("%d ", *(a->value));
+        printf("index[%d] = %d\n", i, *(int *)a->value);
         a = a->next;
+        i++;
     }
-    return (0);
-} */
+    // printf("%d\n", *(int *)a->next->next->value);
+    // printf("%d\n", *(int *)a->next->value);
+    // printf("%d\n", *(int *)a->next->next->value);
+    // printf("%d\n", *(int *)a->next->next->value);
+    // printf("%d\n", *(int *)a->next->next->value);
+}
