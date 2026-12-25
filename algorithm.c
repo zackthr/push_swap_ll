@@ -2,7 +2,9 @@
 
 void    ft_three_sort(t_list **a, t_count *count, float disorder)
 {
-    if (disorder >= 1)
+    if (disorder == 0)
+        return ;
+    else if (disorder >= 1)
     {
         sa(*a, count);
         rra(a, count);
@@ -78,5 +80,4 @@ int    ft_minimum_sort(t_list **a, t_list **b, t_count *count, float disorder)
         return (0);
     return (1);
 }
-
 

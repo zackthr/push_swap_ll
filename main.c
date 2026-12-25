@@ -26,6 +26,11 @@ int     main(int argc, char **argv)
         return (0);
     }
     ft_push_swap(&a, &b, &count, &flag, disorder);
+    while (a)
+    {
+        ft_printf("%d ", *a->value);
+        a = a->next;
+    }
     ft_stack_free(&a);
     return (0);
 }

@@ -1,0 +1,5 @@
+disorder: 40.0%
+strategy: Adaptive / O(n√n)
+total_ops: 12
+sa: 0 sb: 1 ss: 0 pa: 2 pb: 2 
+ra: 4 rb: 0 rr: 0 rra: 3 rrb: 0 rrr: 0

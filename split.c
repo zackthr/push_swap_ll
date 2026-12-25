@@ -1,5 +1,4 @@
 #include "push_swap.h"
-#include <stdio.h>
 
 void    ft_free(char **ptr, int index)
 {
@@ -16,9 +15,6 @@ void    ft_free(char **ptr, int index)
 
 int     ft_word_check(char c, char sep)
 {
-    int i;
-
-    i = 0;
     if (c == sep)
         return (0);
     return (1);
@@ -88,7 +84,6 @@ char    **ft_split(char *str)
             i++;
         if (start < i && ft_substr(ptr, str, start, i - start, index))
             index++;
-        // printf("%s\n", ptr[index - 1]);
     }
     return (ptr);
 }
