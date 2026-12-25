@@ -84,9 +84,10 @@ void    ft_halfsort(t_list **a, t_list **b, int offset, t_count *count);
 void    ft_biggest_rank(t_list *temp, t_list **b, int i, int *max_rank, t_count *count);
 void    algorithm_range_based(t_list **a, t_list **b, t_count *count, float disorder);
 void    algorithm_radix(t_list **a, t_list **b, t_count *count, float disorder);
-void    ft_three_sort(t_list **a, t_count *count, float disorder);
+void    ft_radix_helper(t_list **a, t_list **b, t_count *count, int bit_max);
 
-int     ft_square_root(int n);
-void    chunk_based(t_list **a, t_list **b, t_count *count);
+int     ft_minimum_sort(t_list **a, t_list **b, t_count *count, float disorder);
+void    ft_half_sort(t_list *temp, t_list **a, t_list **b, t_count *count, int max_rank);
+void    ft_three_sort(t_list **a, t_count *count, float disorder);
 
 #endif

@@ -24,11 +24,8 @@ void    algorithm_insertion(t_list **a, t_list **b, t_count *count, float disord
     int size;
     int r;
 
-    if (ft_lstsize(*a) == 3)
-    {
-        ft_three_sort(a, count, disorder);
+    if (ft_minimum_sort(a, b, count, disorder))
         return ;
-    }
     pb(b, a, count);
     size = 1;
     while (*a)
