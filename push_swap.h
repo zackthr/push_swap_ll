@@ -1,6 +1,9 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# define INT_MIN -2147483648
+# define INT_MAX 2147483647
+
 #include <stdlib.h>
 #include <unistd.h>
 #include "ft_printf.h"
@@ -41,16 +44,24 @@ typedef struct s_count
 
 void    ft_push_swap(t_list **a, t_list **b, t_count *count, t_info *flag, float disorder);
 void    ft_chose_algorithm(t_list **a, t_list **b, t_count *count, t_info *flag, float disorder);
+void    ft_stack_free(t_list **a);
 
 float   compute_disorder(t_list *a);
 void    ft_bench(int disorder, t_count *count, t_info *flag);
 void    ft_bench_adaptive(t_info *flag);
 
-int     ft_isduplicate(int result, t_list *a, int size);
+void    ft_free(char **ptr, int index);
+int     ft_word_check(char c, char sep);
+int     ft_count(char *str, char sep);
+int    ft_substr(char **ptr, char *str, int start, int len, int index);
+char    **ft_split(char *str);
+
+int     ft_isduplicate(long result, t_list *a, int size);
 int     ft_atoi(char *arg, t_list **a, int size);
 int     ft_flag(char *argv, t_info *flag);
 int     ft_flag_check(char  *str1, char *str2, t_info *flag);
 int     ft_parse(t_list **a, t_info *flag, char **argv, int size);
+int     ft_parse_helper(t_list **a, char **argv, int i, int *stack_size);
 
 int     *ft_copy(int value);
 void    ft_rank(t_list *a);
