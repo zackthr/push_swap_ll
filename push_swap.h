@@ -73,9 +73,9 @@ t_list  *ft_lstlast(t_list  *lst);
 void    ft_addback(t_list **lst, t_list *new);
 void    ft_addfront(t_list **lst, t_list *new);
 
-void    reverse_rotate_operation(t_list **a, t_count *count);
-void    rotate_operation(t_list **a, t_count *count);
-void    swap_operation(t_list *stack, t_count *count);
+void    reverse_rotate_operation(t_list **a);
+void    rotate_operation(t_list **a);
+void    swap_operation(t_list *stack);
 void    pa(t_list **a, t_list **b, t_count *count);
 void    pb(t_list **b, t_list **a, t_count *count);
 void    sa(t_list *a, t_count *count);

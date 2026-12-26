@@ -1,38 +1,47 @@
 #include "push_swap.h"
 
-void    swap_operation(t_list *stack, t_count *count)
+void    swap_operation(t_list *stack)
 {
-    int     *tmp;
+    int     *tmp1;
+    int     *tmp2;
     t_list  *next;
 
-    count->total++;
-    if (!stack || !(stack->next))
-        return ;
     next = stack->next;
-    tmp = stack->value;
+    tmp1 = stack->value;
+    tmp2 = stack->rank;
     stack->value = next->value;
-    next->value = tmp;
+    stack->rank = next->rank;
+    next->value = tmp1;
+    next->rank = tmp2;
 }
 
 void    sa(t_list *a, t_count *count)
 {
-    swap_operation(a, count);
+    if (!a || !(a->next))
+        return ;
+    swap_operation(a);
+    count->total++;
     count->sa++;
     write(1, "sa\n", 3);
 }
 
 void    sb(t_list *b, t_count *count)
 {
-    swap_operation(b, count);
+    if (!b || !(b->next))
+        return ;
+    swap_operation(b);
+    count->total++;
     count->sb++;
     write(1, "sb\n", 3);
 }
 
 void    ss(t_list *a, t_list *b, t_count *count)
 {
-    swap_operation(a, count);
-    swap_operation(b, count);
-    count->total--;
+    if (!a || !(a->next) || !b || !(b->next))
+        return ;
+    swap_operation(a);
+    swap_operation(b);
+    count->total++;
     count->ss++;
     write(1, "ss\n", 3);
 }
