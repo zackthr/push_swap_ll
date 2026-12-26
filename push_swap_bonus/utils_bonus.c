@@ -21,10 +21,13 @@ void    ft_rank(t_list *a)
         c = c->next;
     }
 }
-void    ft_stack_free(t_list **a)
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message)
 {
     t_list  *next;
+    int     i;
 
+    free(ops);
+    free(buffer);
     while (*a)
     {
         next = (*a)->next;
@@ -34,6 +37,13 @@ void    ft_stack_free(t_list **a)
         *a = (*a)->next;
     }
     a = NULL;
+    i = 0;
+    while (message[i])
+    {
+        write(1, &message[i], 1);
+        i++;
+    }
+    exit (0);
 }
 
 int     ft_strlen(char *str)

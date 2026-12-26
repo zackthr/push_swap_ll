@@ -33,7 +33,7 @@ typedef struct  s_list
 //     int total;
 // }               t_count;
 
-void    ft_stack_free(t_list **a);
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message);
 
 void    ft_free(char **ptr, int index);
 int     ft_word_check(char c, char sep);

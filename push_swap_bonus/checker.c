@@ -1,6 +1,6 @@
 #include "push_swap_bonus.h"
 
-char    *ft_strjoin(char *str1, char *str2)
+char    *ft_strjoin(t_list **a, char *str1, char *str2)
 {
     int     i;
     int     j;
@@ -8,7 +8,7 @@ char    *ft_strjoin(char *str1, char *str2)
 
     ptr = malloc(ft_strlen(str1) + ft_strlen(str2) + 1);
     if (!ptr)
-        return (NULL);
+        ft_free_all(a, str1, str2, "Error\n");
     i = 0;
     if (str1)
     {
@@ -27,7 +27,7 @@ char    *ft_strjoin(char *str1, char *str2)
     return (ptr);
 }
 
-char    *ft_read(int fd, char *ops)
+char    *ft_read(t_list **a, int fd, char *ops)
 {
     int n;
     char    *buffer;
@@ -37,16 +37,14 @@ char    *ft_read(int fd, char *ops)
     {
         buffer = malloc(100);
         if (!buffer)
-            return (NULL);
+            ft_free_all(a, buffer, NULL, "Error\n");
         n = read(fd, buffer, 99);
         if (n == -1)
-        {
-            free(buffer);
-            free(ops);
-            return (NULL);
-        }
+            ft_free_all(a, buffer, ops, "Error\n");
         buffer[n] = '\0';
-        ops = ft_strjoin(ops, buffer);
+        ops = ft_strjoin(a, ops, buffer);
+        if (!ops)
+            ft_free_all(a, buffer, ops, "Error\n");
     }
     return (ops);
 }
@@ -92,7 +90,7 @@ int     ft_execute_operation(t_list **a, t_list **b, char *operation)
     return (1);
 }
 
-int     ft_execute(t_list **a, t_list **b, char *ops)
+void     ft_execute(t_list **a, t_list **b, char *ops)
 {
     int i;
     int j;
@@ -100,10 +98,7 @@ int     ft_execute(t_list **a, t_list **b, char *ops)
 
     operation = malloc(4);
     if (!operation)
-    {
-        write(1, "Error\n", 6);
-        return (0);
-    }
+        ft_free_all(a, NULL, ops, "Error\n");
     i = 0;
     while (ops[i])
     {
@@ -111,27 +106,28 @@ int     ft_execute(t_list **a, t_list **b, char *ops)
         while (j < 3 && ops[i] && ops[i] != '\n')
             operation[j++] = ops[i++];
         operation[j] = '\0';
-        if (!ft_execute_operation(a, b, operation))
-        {
-            write(1, "Error\n", 6);          
-            return (0);
-        }
+        if (ops[i] != '\n' || !ft_execute_operation(a, b, operation))
+            ft_free_all(a, NULL, ops, "Error\n");
         i++;
     }
-    return (1);
+    free(operation);
+    free(ops);
 }
 
-int     ft_checker(t_list *a, t_list *b)
+void     ft_checker(t_list *a, t_list *b)
 {
+    t_list  *tmp;
+
+    tmp = a;
     if (ft_lstsize(b) != 0)
-        return (0);
+        ft_free_all(&a, NULL, NULL, "KO\n");
     while (a->next)
     {
         if (*a->rank > *a->next->rank)
-            return (0);
+            ft_free_all(&tmp, NULL, NULL, "KO\n");
         a = a->next;
     }
-    return (1);
+    ft_free_all(&tmp, NULL, NULL, "OK\n");
 }
 
 int     main(int argc, char **argv)
@@ -146,17 +142,11 @@ int     main(int argc, char **argv)
     if (argc <= 1)
         return (0);
     if (!ft_parse(&a, argv, argc))
-    {
-        write(1, "Error\n", 6);
-        ft_stack_free(&a);
-        return (0);
-    }
-    ops = ft_read(0, ops);
-    if (!ft_execute(&a, &b, ops))
-        return (0);
-    if (ft_checker(a, b))
-        write(1, "OK\n", 3);
-    else
-        write(1, "KO\n", 3);
+        ft_free_all(&a, NULL, NULL, "Error\n");
+    ops = ft_read(&a, 0, ops);
+    if (!ops)
+        ft_free_all(&a, NULL, NULL, "Error\n");
+    ft_execute(&a, &b, ops);
+    ft_checker(a, b);
     return (0);
 }
