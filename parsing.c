@@ -61,6 +61,8 @@ int ft_parse_helper(t_list **a, char **argv, int i, int *stack_size)
 
     j = 0;
     array = ft_split(argv[i]);
+    if (!array)
+        return (0);
     while (array[j])
     {
         if (ft_atoi(array[j], a, *stack_size))

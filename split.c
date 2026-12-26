@@ -69,6 +69,8 @@ char    **ft_split(char *str)
     int     start;
     int     size;
 
+    if (!str || !str[0])
+        return (NULL);
     size = ft_count(str, ' ');
     ptr = malloc((size + 1) * sizeof(char *));
     if (!ptr)

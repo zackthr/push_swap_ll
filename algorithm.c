@@ -10,7 +10,12 @@ void    ft_three_sort(t_list **a, t_count *count, float disorder)
         rra(a, count);
     }
     else if (disorder > 0.6)
-        ra(a, count);
+    {
+        if (*(*a)->value > *(*a)->next->value)
+            ra(a, count);
+        else
+            rra(a, count);
+    }
     else
     {
         if (*(*a)->value > *(*a)->next->value)

@@ -9,6 +9,7 @@ int ft_atoi(char *arg, t_list **a, int size)
     i = 0;
     sign = 1;
     result = 0;
+
     if (arg[i] == '-' || arg[i] == '+')
     {
         if (arg[i] == '-')
@@ -49,6 +50,8 @@ int ft_parse_helper(t_list **a, char *argv, int *stack_size)
 
     j = 0;
     array = ft_split(argv);
+    if (!array)
+        return(0);
     while (array[j])
     {
         if (ft_atoi(array[j], a, *stack_size))
