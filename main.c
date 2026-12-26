@@ -21,10 +21,11 @@ int main ()
     printf ("\n<----------------->\n");
     printf("%d\n", ft_lstsize(a));
     pb(&b, &a);
-    //printf("%d\n", *b->value);
+    printf("b = %d\n", *b->value);
+    pa(&a, &b);
     while (a)
     {
-        printf("index[%d] = %d\n", i, *(int *)a->value);
+        printf("index[%d] = %d\n", i, *a->value);
         a = a->next;
         i++;
     }

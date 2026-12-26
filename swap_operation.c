@@ -2,7 +2,7 @@
 
 void    swap_operation(t_list *stack)
 {
-    t_list  *tmp;;
+    t_list  *tmp;
 
     tmp->value = stack->value;
     stack->value = stack->next->value;
