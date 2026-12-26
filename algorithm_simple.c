@@ -5,16 +5,21 @@ void    ft_correct_position(t_list **a, t_list **b, int size, int r, t_count *co
     int i;
 
     i = 0;
-    while (i < size - r)
+    if (r < size / 2)
     {
-        rb(b, count);
-        i++;
+        while (i++ < r)
+            rrb(b, count);
+        pb(b, a, count);
+        while (--i >= 0)
+            rb(b, count);
     }
-    pb(b, a, count);
-    while (i > 0)
+    else
     {
-        rrb(b, count);
-        i--;
+        while (i++ < size - r)
+            rb(b, count);
+        pb(b, a, count);
+        while (--i > 0)
+            rrb(b, count);
     }
 }
 
