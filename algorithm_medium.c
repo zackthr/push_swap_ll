@@ -37,22 +37,26 @@ void    chunk_based(t_list *a, t_list *b)
     int     min;
     int     max;
     int     i;
+    int     j;
 
     list_size = ft_lstsize(a);
     chunk_size = ft_square_root(list_size);
     ecs = list_size / chunk_size;
     i = 0;
-    
     while (i < chunk_size)
     {
         min = i * ecs;
         max = min + ecs - 1;
-        while (min < max)
+        j = 0;
+        while (j < ecs)
         {
             if (a->rank >= min && a->rank <= max)
+            {
                 pb(&a, &b);
+                j++;
+            }
             else
-                ra(&a, &b);
+                ra(&a);
         }
         i++;
     }
@@ -77,7 +81,7 @@ int main ()
     printf ("\n<----------------->\n");
     printf("%d\n", ft_lstsize(a));
 
-    while (a)
+    while (b)
     {
         printf("index[%d] = %d\n", i, *(int *)a->value);
         a = a->next;
