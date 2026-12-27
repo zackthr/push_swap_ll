@@ -2,11 +2,13 @@
 
 void    swap_operation(t_list *stack)
 {
-    t_list  *tmp;
+    int     tmp;
 
-    tmp->value = stack->value;
-    stack->value = stack->next->value;
-    stack->next->value= tmp->value;
+    if (!stack || !stack->next)
+        return ;
+    tmp = *stack->value;
+    *stack->value = *stack->next->value;
+    *stack->next->value= tmp;
 }
 void    sa(t_list *a)
 {
@@ -16,7 +18,7 @@ void    sa(t_list *a)
 void    sb(t_list *b)
 {
     swap_operation(b);
-    write (1, "sb\n", 3)
+    write (1, "sb\n", 3);
 }
 void    ss(t_list *a, t_list *b)
 {
@@ -24,7 +26,7 @@ void    ss(t_list *a, t_list *b)
     swap_operation(b);
     write(1, "ss\n", 3);
 }
-/* int main ()
+int main ()
 {
 
     t_list  *a;
@@ -38,12 +40,12 @@ void    ss(t_list *a, t_list *b)
     ft_addback(&a, ft_lstnew(1));
     ft_addback(&a, ft_lstnew(14));
     ft_addback(&a, ft_lstnew(2));
-    //swap_operation(a);
+    // swap_operation(a);
+    sa(a);
     i = 0;
     printf("%.2f\n", compute_disorder(a));
     printf ("\n<----------------->\n");
-    printf("%d\n", ft_lstsize(a));
-
+    // printf("%d\n", ft_lstsize(a));
     while (a)
     {
         printf("index[%d] = %d\n", i, *(int *)a->value);
@@ -56,4 +58,3 @@ void    ss(t_list *a, t_list *b)
     // printf("%d\n", *(int *)a->next->next->value);
     // printf("%d\n", *(int *)a->next->next->value);
 }
- */
