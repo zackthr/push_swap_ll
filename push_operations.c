@@ -12,7 +12,8 @@ void    pb(t_list **b, t_list **a)
         (*b)->previous = *a;
     *b = *a;
     *a = tmp;
-    (*a)->previous = NULL;
+    if (*a)
+        (*a)->previous = NULL;
 }
 void    pa(t_list   **a, t_list  **b)
 {
@@ -26,5 +27,6 @@ void    pa(t_list   **a, t_list  **b)
         (*a)->previous = *b;
     *a = *b;
     *b = tmp;
-    (*b)->previous = NULL;
+    if (*b)
+        (*b)->previous = NULL;
 }
