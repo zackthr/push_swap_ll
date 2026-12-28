@@ -4,7 +4,7 @@ void	ft_chose_algorithm(t_list **a, t_list **b, t_count *count, t_info *flag)
 {
 	if (flag->disorder < 0.2)
 	{
-		algorithm_insertion(a, b, count, flag->disorder);
+		algorithm_selection(a, b, count, flag->disorder);
 		flag->simple++;
 	}
 	else if (flag->disorder >= 0.2 && flag->disorder < 0.5)
@@ -25,7 +25,7 @@ void	ft_push_swap(t_list **a, t_list **b, t_count *count, t_info *flag)
 
 	disorder = flag->disorder;
 	if (flag->simple)
-		algorithm_insertion(a, b, count, disorder);
+		algorithm_selection(a, b, count, disorder);
 	else if (flag->medium)
 		algorithm_range_based(a, b, count, disorder);
 	else if (flag->complex)

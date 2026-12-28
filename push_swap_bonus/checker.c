@@ -37,7 +37,7 @@ char	*ft_read(t_list **a, int fd, char *ops)
 	{
 		buffer = malloc(100);
 		if (!buffer)
-			ft_free_all(a, buffer, NULL, "Error\n");
+			ft_free_all(a, NULL, NULL, "Error\n");
 		n = read(fd, buffer, 99);
 		if (n == -1)
 			ft_free_all(a, buffer, ops, "Error\n");

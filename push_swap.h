@@ -50,7 +50,7 @@ void				ft_chose_algorithm(t_list **a, t_list **b, t_count *count,
 void				ft_stack_free(t_list **a);
 
 float				compute_disorder(t_list *a);
-void				ft_bench(int disorder, t_count count, t_info *flag);
+void				ft_bench(float disorder, t_count count, t_info *flag);
 void				ft_bench_adaptive(t_info *flag);
 
 int					ft_count(char *s, char c);
@@ -113,5 +113,11 @@ int					ft_minimum_sort(t_list **a, t_list **b, t_count *count,
 void				half_sort(t_list **a, t_list **b, t_count *count,
 						int max_rank);
 void				ft_three_sort(t_list **a, t_count *count, float disorder);
+
+void				ft_stack_rotate(t_list **a, t_list **b, int index,
+						t_count *c);
+int					ft_find_position(t_list *a, int min_rank);
+void				algorithm_selection(t_list **a, t_list **b, t_count *count,
+						float disorder);
 
 #endif

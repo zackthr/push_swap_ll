@@ -1,55 +1,61 @@
 #include "push_swap.h"
 
-void	ft_correct_position(t_list **a, t_list **b, int r, t_count *count)
+void	ft_stack_rotate(t_list **a, t_list **b, int index, t_count *count)
 {
+	int	size_a;
 	int	i;
-	int	size;
 
-	size = ft_lstsize(*b);
+	size_a = ft_lstsize(*a);
 	i = 0;
-	if (r < size / 2)
+	if (index <= size_a / 2)
 	{
-		while (i++ < r)
-			rrb(b, count);
-		pb(b, a, count);
-		while (--i >= 0)
-			rb(b, count);
+		while (i < index)
+		{
+			ra(a, count);
+			i++;
+		}
 	}
 	else
 	{
-		while (i++ < size - r)
-			rb(b, count);
-		pb(b, a, count);
-		while (--i > 0)
-			rrb(b, count);
+		while (i < size_a - index)
+		{
+			rra(a, count);
+			i++;
+		}
 	}
+	pb(b, a, count);
 }
 
-void	algorithm_insertion(t_list **a, t_list **b, t_count *count,
+int	ft_find_position(t_list *a, int min_rank)
+{
+	int	i;
+
+	i = 0;
+	while (a)
+	{
+		if (*a->rank == min_rank)
+			return (i);
+		i++;
+		a = a->next;
+	}
+	return (i);
+}
+
+void	algorithm_selection(t_list **a, t_list **b, t_count *count,
 		float disorder)
 {
-	t_list	*last;
-	int		size;
-	int		r;
+	int	min_rank;
+	int	position;
 
 	if (ft_minimum_sort(a, b, count, disorder))
 		return ;
-	pb(b, a, count);
+	min_rank = 0;
 	while (*a)
 	{
-		last = ft_lstlast(*b);
-		r = 0;
-		while (last && *((*a)->value) > *(last->value))
-		{
-			r++;
-			last = last->previous;
-		}
-		ft_correct_position(a, b, r, count);
+		position = ft_find_position(*a, min_rank);
+		ft_stack_rotate(a, b, position, count);
+		min_rank++;
 	}
-	size = ft_lstsize(*b);
-	while (size > 0)
-	{
+	while (*b)
 		pa(a, b, count);
-		size--;
-	}
 }

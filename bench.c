@@ -1,13 +1,18 @@
 #include "push_swap.h"
 
-void	ft_bench(int disorder, t_count c, t_info *flag)
+void	ft_bench(float disorder, t_count c, t_info *flag)
 {
 	int	num1;
 	int	num2;
 
-	num1 = disorder / 100;
-	num2 = ((disorder / 10) % 10) * 10 + (disorder % 10);
-	ft_printf("disorder: %d.%d%%\n", num1, num2);
+	if (disorder / 10000 > 0)
+		disorder += 1;
+	num1 = (int)disorder / 100;
+	num2 = (((int)disorder / 10) % 10) * 10 + ((int)disorder % 10);
+	if ((((int)disorder / 10) % 10) == 0)
+		ft_printf("disorder: %d.0%d%%\n", num1, num2);
+	else
+		ft_printf("disorder: %d.%d%%\n", num1, num2);
 	if (flag->adaptive > 0)
 		ft_bench_adaptive(flag);
 	else if (flag->simple == 1)
