@@ -85,11 +85,11 @@ int	ft_split_helper(char **arr, char *s, char c)
 char	**ft_split(char *s, char c)
 {
 	char	**arr;
-    int     size;
+	int		size;
 
 	if (!s || !s[0])
 		return (NULL);
-    size = ft_count(s, ' ');
+	size = ft_count(s, ' ');
 	arr = malloc((size + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
