@@ -8,7 +8,90 @@ void    pb(t_list **b, t_list **a)
         return ;
     next = (*a)->next;
     (*a)->next = *b;
-    
+    if (*b)
+        (*b)->previous = *a;
+    *b = *a;
+    *a = next;
+    if (*a)
+        (*a)->previous = NULL;
+}
+void    pa (t_list **a, t_list **b)
+{
+    t_list  *next;
 
+    if (!*b)
+        return ;
+    next = (*b)->next;
+    (*b)->next = *a;
+    if (*a)
+        (*a)->previous = *b;
+    *a = *b;
+    *b = next;
+    if (*b)
+        (*b)->previous = NULL;
+}
 
+void    rotate_operation(t_list **stack)
+{
+    t_list  *next;
+    t_list  *tail;
+
+    next = (*stack)->next;
+    tail = ft_lstlast(*stack);
+    tail->next = *stack;
+    (*stack)->previous = tail;
+    (*stack)->next = NULL;
+    *stack = next;
+    next->previous = NULL;
+}
+void    ra(t_list **a)
+{
+    rotate_operation(a);
+    write(1, "ra\n", 3);   
+}
+void    rb(t_list **b)
+{
+    rotate_operation(b);
+    write(1, "rb\n", 3);   
+}
+void    rr(t_list **a, t_list **b)
+{
+    rotate_operation(a);
+    rotate_operation(b);
+    write (1, "rr\n", 3);
+}
+#include "push_swap.h"
+#include <stdio.h>
+
+int main ()
+{
+
+    t_list  *a;
+    t_list  *b;
+    int     i;
+
+    b = NULL;
+    a = ft_lstnew(8);
+    ft_addback(&a, ft_lstnew(9));
+    ft_addback(&a, ft_lstnew(15));
+    ft_addback(&a, ft_lstnew(1));
+    ft_addback(&a, ft_lstnew(14));
+    ft_addback(&a, ft_lstnew(2));
+
+    i = 0;
+    printf("%.2f\n", compute_disorder(a));
+    printf ("\n<----------------->\n");
+    printf("%d\n", ft_lstsize(a));
+    // pb(&b, &a);
+    // pb(&b, &a);
+    // printf("b = %d\n", *b->value);
+    // printf("b = %d\n", *b->next->value);
+    // pa (&a, &b);
+    ra(&a);
+    while (a)
+    {
+        printf("index[%d] = %d\n", i, *a->value);
+        a = a->next;
+        i++;
+    }
 }
