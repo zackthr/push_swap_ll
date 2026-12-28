@@ -39,8 +39,11 @@ void    ft_halfsort(t_list **a, t_list **b, int offset, t_count *count)
     }
 }
 
-void    ft_biggest_rank(t_list *temp, t_list **b, int i, int *max_rank, t_count *count)
+void    ft_biggest_rank(t_list *temp, t_list **b, int *max_rank, t_count *count)
 {
+    int i;
+
+    i = 0;
     while (*(temp)->rank != *max_rank)
     {
         temp = temp->next;
@@ -68,7 +71,6 @@ void    ft_biggest_rank(t_list *temp, t_list **b, int i, int *max_rank, t_count 
 void    algorithm_range_based(t_list **a, t_list **b, t_count *count, float disorder)
 {
     int     offset;
-    int     i;
     int     max_rank;
     t_list  *temp;
 
@@ -80,8 +82,7 @@ void    algorithm_range_based(t_list **a, t_list **b, t_count *count, float diso
     while (*b)
     {
         temp = *b;
-        i = 0;
-        ft_biggest_rank(temp, b, i, &max_rank, count);
+        ft_biggest_rank(temp, b, &max_rank, count);
         pa(a, b, count);
     }
 }
