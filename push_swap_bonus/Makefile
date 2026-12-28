@@ -7,14 +7,14 @@ ARFLAGS = rcs
 
 SRCS = checker.c ll_operations_bonus.c operation_push_bonus.c operation_rerotate_bonus.c \
 		operation_rotate_bonus.c operation_swap_bonus.c parsing_bonus.c split_bonus.c \
-		utils_bonus.c checker.c
+		utils_bonus.c main_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(PROGRAM)
 
 $(PROGRAM): $(NAME)
-	$(CC) $(CFLAGS) main_bonus.c $(NAME) -o $(PROGRAM)
+	$(CC) $(CFLAGS) $(NAME) -o $(PROGRAM)
 
 $(NAME): $(OBJS)
 	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
