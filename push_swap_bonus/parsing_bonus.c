@@ -1,6 +1,6 @@
 #include "push_swap_bonus.h"
 
-int ft_atoi(char *arg, t_list **a, int size)
+int ft_atoi(char *arg, t_list **a)
 {
     int i;
     int sign;
@@ -18,7 +18,7 @@ int ft_atoi(char *arg, t_list **a, int size)
     }
     while (arg[i] >= '0' && arg[i] <= '9')
         result = result * 10 + (arg[i++] - '0');
-    if (arg[i] == '\0' && !ft_isduplicate((result * sign), *a, size))
+    if (arg[i] == '\0' && !ft_isduplicate((result * sign), *a))
         ft_addback(a, ft_lstnew(result * sign));
     else
         return (0);
@@ -26,14 +26,14 @@ int ft_atoi(char *arg, t_list **a, int size)
     return (1);
 }
 
-int ft_isduplicate(long result, t_list *a, int size)
+int ft_isduplicate(long result, t_list *a)
 {   
     int i;
 
     i = 0;
     if (result < INT_MIN || result > INT_MAX)
         return (1);
-    while (i < size)
+    while (a)
     {
         if (result == *(a->value))
             return (1);
@@ -43,7 +43,7 @@ int ft_isduplicate(long result, t_list *a, int size)
     return (0);
 }
 
-int ft_parse_helper(t_list **a, char *argv, int *stack_size)
+int ft_parse_helper(t_list **a, char *argv)
 {
     char    **array;
     int     j;
@@ -54,11 +54,8 @@ int ft_parse_helper(t_list **a, char *argv, int *stack_size)
         return(0);
     while (array[j])
     {
-        if (ft_atoi(array[j], a, *stack_size))
-        {
+        if (ft_atoi(array[j], a))
             j++;
-            (*stack_size)++;
-        }
         else
         {
             ft_free(array, j);
@@ -72,17 +69,14 @@ int ft_parse_helper(t_list **a, char *argv, int *stack_size)
 int ft_parse(t_list **a, char **argv, int size)
 {
     int i;
-    int stack_size;
 
     i = 1;
-    stack_size = 0;
     while (i < size)
     {
-        if (!ft_parse_helper(a, argv[i], &stack_size))
+        if (!ft_parse_helper(a, argv[i]))
             return (0);
         i++;
     }
     ft_rank(*a);
     return (1);
 }
-

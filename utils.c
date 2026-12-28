@@ -1,28 +1,20 @@
 #include "push_swap.h"
 
-int ft_atoi(char *arg, t_list **a, int size)
-{
+int ft_isduplicate(long result, t_list *a)
+{   
     int i;
-    int sign;
-    long result;
 
     i = 0;
-    sign = 1;
-    result = 0;
-    if (arg[i] == '-' || arg[i] == '+')
+    if (result < INT_MIN || result > INT_MAX)
+        return (1);
+    while (a)
     {
-        if (arg[i] == '-')
-            sign = -sign;
+        if (result == *(a->value))
+            return (1);
+        a = a->next;
         i++;
     }
-    while (arg[i] >= '0' && arg[i] <= '9')
-        result = result * 10 + (arg[i++] - '0');
-    if (arg[i] == '\0' && !ft_isduplicate((result * sign), *a, size))
-        ft_addback(a, ft_lstnew(result * sign));
-    else
-        return (0);
-    i++;
-    return (1);
+    return (0);
 }
 
 int *ft_copy(int value)
@@ -90,7 +82,7 @@ void    ft_stack_free(t_list **a)
         free((*a)->value);
         free((*a)->rank);
         free(*a);
-        *a = (*a)->next;
+        *a = next;
     }
     a = NULL;
 }

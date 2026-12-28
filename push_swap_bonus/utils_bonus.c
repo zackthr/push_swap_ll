@@ -21,7 +21,7 @@ void    ft_rank(t_list *a)
         c = c->next;
     }
 }
-void    ft_free_all(t_list **a, char *ops, char *buffer, char *message)
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message, int fd)
 {
     t_list  *next;
     int     i;
@@ -34,13 +34,13 @@ void    ft_free_all(t_list **a, char *ops, char *buffer, char *message)
         free((*a)->value);
         free((*a)->rank);
         free(*a);
-        *a = (*a)->next;
+        *a = next;
     }
     a = NULL;
     i = 0;
     while (message[i])
     {
-        write(1, &message[i], 1);
+        write(fd, &message[i], 1);
         i++;
     }
     exit (0);

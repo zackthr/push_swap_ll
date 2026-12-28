@@ -8,7 +8,7 @@ char    *ft_strjoin(t_list **a, char *str1, char *str2)
 
     ptr = malloc(ft_strlen(str1) + ft_strlen(str2) + 1);
     if (!ptr)
-        ft_free_all(a, str1, str2, "Error\n");
+        ft_free_all(a, str1, str2, "Error\n", 2);
     i = 0;
     if (str1)
     {
@@ -37,14 +37,14 @@ char    *ft_read(t_list **a, int fd, char *ops)
     {
         buffer = malloc(100);
         if (!buffer)
-            ft_free_all(a, buffer, NULL, "Error\n");
+            ft_free_all(a, buffer, NULL, "Error\n", 2);
         n = read(fd, buffer, 99);
         if (n == -1)
-            ft_free_all(a, buffer, ops, "Error\n");
+            ft_free_all(a, buffer, ops, "Error\n", 2);
         buffer[n] = '\0';
         ops = ft_strjoin(a, ops, buffer);
         if (!ops)
-            ft_free_all(a, buffer, ops, "Error\n");
+            ft_free_all(a, buffer, ops, "Error\n", 2);
     }
     return (ops);
 }
@@ -98,7 +98,7 @@ void     ft_execute(t_list **a, t_list **b, char *ops)
 
     operation = malloc(4);
     if (!operation)
-        ft_free_all(a, NULL, ops, "Error\n");
+        ft_free_all(a, NULL, ops, "Error\n", 2);
     i = 0;
     while (ops[i])
     {
@@ -107,7 +107,7 @@ void     ft_execute(t_list **a, t_list **b, char *ops)
             operation[j++] = ops[i++];
         operation[j] = '\0';
         if (ops[i] != '\n' || !ft_execute_operation(a, b, operation))
-            ft_free_all(a, NULL, ops, "Error\n");
+            ft_free_all(a, NULL, ops, "Error\n", 2);
         i++;
     }
     free(operation);

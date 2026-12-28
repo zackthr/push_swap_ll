@@ -14,7 +14,7 @@ int     main(int argc, char **argv)
         return (0);
     if (!ft_parse(&a, &flag, argv, argc))
     {
-        write(1, "Error\n", 6);
+        write(2, "Error\n", 6);
         ft_stack_free(&a);
         return (0);
     }
@@ -22,7 +22,7 @@ int     main(int argc, char **argv)
     if (disorder == 0)
     {
         if (flag.bench == 1)
-            ft_bench((disorder * 10000), &count, &flag);
+            ft_bench((disorder * 10000), count, &flag);
         return (0);
     }
     ft_push_swap(&a, &b, &count, &flag, disorder);

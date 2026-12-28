@@ -3,9 +3,7 @@
 void    reverse_rotate_operation(t_list **stack)
 {
     t_list  *tail;
-    t_list  *head;
 
-    head = *stack;
     tail = ft_lstlast(*stack);
     tail->previous->next = NULL;
     (*stack)->previous = tail;

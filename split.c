@@ -1,24 +1,18 @@
 #include "push_swap.h"
 
-void    ft_free(char **ptr, int index)
+void    ft_free(char **array, int index)
 {
     int i;
 
     i = 0;
     while (i <= index)
     {
-        free(ptr[i]);
+        free(array[i]);
         i++;
     }
-    free(ptr);
+    free(array);
 }
 
-int     ft_word_check(char c, char sep)
-{
-    if (c == sep)
-        return (0);
-    return (1);
-}
 
 int     ft_count(char *str, char sep)
 {
@@ -31,17 +25,17 @@ int     ft_count(char *str, char sep)
     start = 1;
     while (str[i])
     {
-        while (str[i] && !ft_word_check(str[i], sep))
+        while (str[i] && str[i] == sep)
             i++;
-        if (str[i] && ft_word_check(str[i], sep) && start == 1)
+        if (str[i] && str[i] != sep && start == 1)
             count++;
-        while (str[i] && ft_word_check(str[i], sep))
+        while (str[i] && str[i] != sep)
             i++;
     }
     return (count);
 }
 
-int    ft_substr(char **ptr, char *str, int start, int len, int index)
+int    ft_substr(char **array, char *str, int start, int len, int index)
 {
     int i;
     char    *allo;
@@ -49,43 +43,60 @@ int    ft_substr(char **ptr, char *str, int start, int len, int index)
     allo = malloc(len + 1);
     if (!allo)
     {
-        ft_free(ptr, index);
+        ft_free(array, index);
         return (0);
     }
     i = 0;
     while (i < len)
         allo[i++] = str[start++];
     allo[i] = '\0';
-    ptr[index] = allo;
-    ptr[index + 1] = NULL;
+    array[index] = allo;
+    array[index + 1] = NULL;
+    return (1);
+}
+
+int     ft_split_helper(char **array, char *str)
+{
+    int i;
+    int index;
+    int start;
+
+    i = 0;
+    index = 0;
+    while (str[i])
+    {
+        while (str[i] && str[i] == ' ')
+            i++;
+        start = i;
+        while (str[i] && str[i] != ' ')
+            i++;
+        if (start < i)
+        {
+            if (ft_substr(array, str, start, i - start, index))
+                index++;
+            else
+            {
+                ft_free(array, index);
+                return (0);
+            }
+        }
+    }
     return (1);
 }
 
 char    **ft_split(char *str)
 {
-    char    **ptr;
-    int     i;
-    int     index;
-    int     start;
+    char    **array;
     int     size;
 
     if (!str || !str[0])
         return (NULL);
     size = ft_count(str, ' ');
-    ptr = malloc((size + 1) * sizeof(char *));
-    if (!ptr)
+    array = malloc((size + 1) * sizeof(char *));
+    if (!array)
         return (NULL);
-    i = 0;
-    index = 0;
-    while (str[i])
-    {
-        while (str[i] && !ft_word_check(str[i], ' '))
-            i++;
-        start = i;
-        while (str[i] && ft_word_check(str[i], ' '))
-            i++;
-        if (start < i && ft_substr(ptr, str, start, i - start, index))
-            index++;
-    }
-    return (ptr);
+    if (!ft_split_helper(array, str))
+        return (NULL);
+    return (array);
 }
+

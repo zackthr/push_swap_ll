@@ -17,20 +17,20 @@ typedef struct  s_list
 }               t_list;
 
 int     ft_count(char *str, char sep);
-int     ft_word_check(char c, char sep);
-int     ft_substr(char **ptr, char *str, int start, int len, int index);
-void    ft_free(char **ptr, int index);
+int     ft_substr(char **array, char *str, int start, int len, int index);
+void    ft_free(char **array, int index);
+int     ft_split_helper(char **array, char *str);
 char    **ft_split(char *str);
 
-int     ft_atoi(char *arg, t_list **a, int size);
+int     ft_atoi(char *arg, t_list **a);
 int     ft_parse(t_list **a, char **argv, int size);
-int     ft_isduplicate(long result, t_list *a, int size);
-int     ft_parse_helper(t_list **a, char *argv, int *stack_size);
+int     ft_isduplicate(long result, t_list *a);
+int     ft_parse_helper(t_list **a, char *argv);
 
 int     *ft_copy(int value);
 int     ft_strlen(char *str);
 void    ft_rank(t_list *a);
-void    ft_free_all(t_list **a, char *ops, char *buffer, char *message);
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message, int fd);
 
 int     ft_lstsize(t_list *stack);
 void    ft_addback(t_list **lst, t_list *new);

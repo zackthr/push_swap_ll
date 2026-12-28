@@ -1,16 +1,16 @@
 #include "push_swap_bonus.h"
 
-void    ft_free(char **ptr, int index)
+void    ft_free(char **array, int index)
 {
     int i;
 
     i = 0;
     while (i <= index)
     {
-        free(ptr[i]);
+        free(array[i]);
         i++;
     }
-    free(ptr);
+    free(array);
 }
 
 int     ft_count(char *str, char sep)
@@ -34,7 +34,7 @@ int     ft_count(char *str, char sep)
     return (count);
 }
 
-int    ft_substr(char **ptr, char *str, int start, int len, int index)
+int    ft_substr(char **array, char *str, int start, int len, int index)
 {
     int i;
     char    *allo;
@@ -42,32 +42,24 @@ int    ft_substr(char **ptr, char *str, int start, int len, int index)
     allo = malloc(len + 1);
     if (!allo)
     {
-        ft_free(ptr, index);
+        ft_free(array, index);
         return (0);
     }
     i = 0;
     while (i < len)
         allo[i++] = str[start++];
     allo[i] = '\0';
-    ptr[index] = allo;
-    ptr[index + 1] = NULL;
+    array[index] = allo;
+    array[index + 1] = NULL;
     return (1);
 }
 
-char    **ft_split(char *str)
+int     ft_split_helper(char **array, char *str)
 {
-    char    **ptr;
-    int     i;
-    int     index;
-    int     start;
-    int     size;
+    int i;
+    int start;
+    int index;
 
-    if (!str || !str[0])
-        return (NULL);
-    size = ft_count(str, ' ');
-    ptr = malloc((size + 1) * sizeof(char *));
-    if (!ptr)
-        return (NULL);
     i = 0;
     index = 0;
     while (str[i])
@@ -77,8 +69,32 @@ char    **ft_split(char *str)
         start = i;
         while (str[i] && str[i] != ' ')
             i++;
-        if (start < i && ft_substr(ptr, str, start, i - start, index))
-            index++;
+        if (start < i)
+        {
+            if (ft_substr(array, str, start, i - start, index))
+                index++;
+            else
+            {
+                ft_free(array, index);
+                return (0);
+            }
+        }
     }
-    return (ptr);
+    return (1);
+}
+
+char    **ft_split(char *str)
+{
+    int     size;
+    char    **array;
+
+    if (!str || !str[0])
+        return (NULL);
+    size = ft_count(str, ' ');
+    array = malloc((size + 1) * sizeof(char *));
+    if (!array)
+        return (NULL);
+    if (!ft_split_helper(array, str))
+        return (NULL);
+    return (array);        
 }
