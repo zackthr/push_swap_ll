@@ -21,10 +21,23 @@ void    ft_rank(t_list *a)
         c = c->next;
     }
 }
-void    ft_free_all(t_list **a, char *ops, char *buffer, char *message, int fd)
+
+int     ft_message_check(char *s1, char *s2)
+{
+    int i;
+
+    i = 0;
+    while (s1[i] && s2[i] && s1[i] == s2[i])
+        i++;
+    if (s1[i] == '\0' && s2[i] == '\0')
+        return (1);
+    return (0);
+}
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message)
 {
     t_list  *next;
     int     i;
+    int     fd;
 
     free(ops);
     free(buffer);
@@ -37,6 +50,9 @@ void    ft_free_all(t_list **a, char *ops, char *buffer, char *message, int fd)
         *a = next;
     }
     a = NULL;
+    fd = 1;
+    if (ft_message_check("Error\n", message))
+        fd = 2;
     i = 0;
     while (message[i])
     {

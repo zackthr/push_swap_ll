@@ -49,7 +49,7 @@ int ft_parse_helper(t_list **a, char *argv)
     int     j;
 
     j = 0;
-    array = ft_split(argv);
+    array = ft_split(argv, ' ');
     if (!array)
         return(0);
     while (array[j])

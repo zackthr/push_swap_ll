@@ -16,11 +16,11 @@ typedef struct  s_list
     struct  s_list    *previous;
 }               t_list;
 
-int     ft_count(char *str, char sep);
-int     ft_substr(char **array, char *str, int start, int len, int index);
-void    ft_free(char **array, int index);
-int     ft_split_helper(char **array, char *str);
-char    **ft_split(char *str);
+int     ft_count(char *s, char c);
+void	ft_free(char **p, size_t l);
+int     ft_split_helper(char **arr, char *s, char c);
+char	**ft_split(char *s, char c);
+char	*ft_substr(char *s, int start, size_t len);
 
 int     ft_atoi(char *arg, t_list **a);
 int     ft_parse(t_list **a, char **argv, int size);
@@ -30,7 +30,8 @@ int     ft_parse_helper(t_list **a, char *argv);
 int     *ft_copy(int value);
 int     ft_strlen(char *str);
 void    ft_rank(t_list *a);
-void    ft_free_all(t_list **a, char *ops, char *buffer, char *message, int fd);
+int     ft_message_check(char *s1, char *s2);
+void    ft_free_all(t_list **a, char *ops, char *buffer, char *message);
 
 int     ft_lstsize(t_list *stack);
 void    ft_addback(t_list **lst, t_list *new);

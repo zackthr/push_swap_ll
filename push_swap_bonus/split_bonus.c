@@ -1,100 +1,99 @@
 #include "push_swap_bonus.h"
 
-void    ft_free(char **array, int index)
+int	ft_count(char *s, char c)
 {
-    int i;
+	int	i;
+	int	j;
+	int	count;
 
-    i = 0;
-    while (i <= index)
-    {
-        free(array[i]);
-        i++;
-    }
-    free(array);
+	count = 0;
+	i = 0;
+	j = 1;
+	while (s[i])
+	{
+		if (s[i] != c && j == 1)
+		{
+			count++;
+			j = 0;
+		}
+		if (s[i] == c)
+			j = 1;
+		i++;
+	}
+	return (count);
 }
 
-int     ft_count(char *str, char sep)
+void	ft_free(char **p, size_t l)
 {
-    int i;
-    int count;
-    int start;
+	size_t	i;
 
-    i = 0;
-    count = 0;
-    start = 1;
-    while (str[i])
-    {
-        while (str[i] && str[i] == sep)
-            i++;
-        if (str[i] && str[i] != sep && start == 1)
-            count++;
-        while (str[i] && str[i] != sep)
-            i++;
-    }
-    return (count);
+	i = 0;
+	while (i < l)
+	{
+		free(p[i]);
+		i++;
+	}
+	free(p);
 }
 
-int    ft_substr(char **array, char *str, int start, int len, int index)
+char	*ft_substr(char *s, int start, size_t len)
 {
-    int i;
-    char    *allo;
+	char	*ptr;
+	size_t	i;
 
-    allo = malloc(len + 1);
-    if (!allo)
-    {
-        ft_free(array, index);
-        return (0);
-    }
-    i = 0;
-    while (i < len)
-        allo[i++] = str[start++];
-    allo[i] = '\0';
-    array[index] = allo;
-    array[index + 1] = NULL;
-    return (1);
+	if (!s)
+		return (NULL);
+	ptr = malloc((len + 1) * sizeof(char));
+	if (!ptr)
+		return (NULL);
+	i = 0;
+	while (s[start] && i < len)
+		ptr[i++] = s[start++];
+	ptr[i] = '\0';
+	return (ptr);
 }
 
-int     ft_split_helper(char **array, char *str)
+int	ft_split_helper(char **arr, char *s, char c)
 {
-    int i;
-    int start;
-    int index;
+	size_t	i;
+	size_t	j;
+	size_t	start;
 
-    i = 0;
-    index = 0;
-    while (str[i])
-    {
-        while (str[i] && str[i] == ' ')
-            i++;
-        start = i;
-        while (str[i] && str[i] != ' ')
-            i++;
-        if (start < i)
-        {
-            if (ft_substr(array, str, start, i - start, index))
-                index++;
-            else
-            {
-                ft_free(array, index);
-                return (0);
-            }
-        }
-    }
-    return (1);
+	i = 0;
+	j = 0;
+	while (s[i])
+	{
+		while (s[i] && s[i] == c)
+			i++;
+		start = i;
+		while (s[i] && s[i] != c)
+			i++;
+		if (start < i)
+		{
+			arr[j++] = ft_substr(s, start, i - start);
+			if (!arr[j - 1])
+			{
+				ft_free(arr, j - 1);
+				return (0);
+			}
+		}
+	}
+	arr[j] = NULL;
+	return (1);
 }
 
-char    **ft_split(char *str)
+char	**ft_split(char *s, char c)
 {
+	char	**arr;
     int     size;
-    char    **array;
 
-    if (!str || !str[0])
-        return (NULL);
-    size = ft_count(str, ' ');
-    array = malloc((size + 1) * sizeof(char *));
-    if (!array)
-        return (NULL);
-    if (!ft_split_helper(array, str))
-        return (NULL);
-    return (array);        
+	if (!s || !s[0])
+		return (NULL);
+    size = ft_count(s, ' ');
+	arr = malloc((size + 1) * sizeof(char *));
+	if (!arr)
+		return (NULL);
+	if (ft_split_helper(arr, s, c))
+		return (arr);
+	return (NULL);
 }
