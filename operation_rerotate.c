@@ -1,18 +1,17 @@
 #include "push_swap.h"
 
-void    reverse_rotate_operation(t_list **stack)
+void	reverse_rotate_operation(t_list **stack)
 {
-    t_list  *tail;
-    t_list  *head;
+	t_list	*tail;
 
-    head = *stack;
-    tail = ft_lstlast(*stack);
-    tail->previous->next = NULL;
-    (*stack)->previous = tail;
-    tail->next = *stack;
-    *stack = tail;
-    tail->previous = NULL;
+	tail = ft_lstlast(*stack);
+	tail->previous->next = NULL;
+	(*stack)->previous = tail;
+	tail->next = *stack;
+	*stack = tail;
+	tail->previous = NULL;
 }
+
 
 void    rra(t_list **a)
 {

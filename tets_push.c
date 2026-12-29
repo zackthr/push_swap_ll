@@ -61,20 +61,32 @@ void    rr(t_list **a, t_list **b)
     write (1, "rr\n", 3);
 }
 
-void    reverse_rotete_operation(t_list **stack)
+void    reverse_rotate_operation(t_list **stack)
 {
-    t_list  *current;
     t_list  *tail;
 
-    if (!*stack || !(*stack)->next)
-        return ;
-    current = *stack;
     tail = ft_lstlast(*stack);
-    tail->next->previous = NULL;
+    tail->previous->next = NULL;
     (*stack)->previous = tail;
     tail->next = *stack;
     *stack = tail;
     tail->previous = NULL;
+}
+void    rra(t_list **a)
+{
+    reverse_rotate_operation(a);
+    write (1, "rra\n", 4);
+}
+void    rrb(t_list **b)
+{
+    reverse_rotate_operation(b);
+    write (1, "rrb\n", 4);
+}
+void    rrr(t_list **a, t_list **b)
+{
+    reverse_rotate_operation(a);
+    reverse_rotate_operation(b);
+    write (1, "rrr\n", 4);
 }
 #include "push_swap.h"
 #include <stdio.h>
@@ -104,7 +116,7 @@ int main ()
     // printf("b = %d\n", *b->next->value);
     // pa (&a, &b);
     // ra(&a);
-    reverse_rotete_operation(a);
+    rra(&a);
     while (a)
     {
         printf("index[%d] = %d\n", i, *a->value);
