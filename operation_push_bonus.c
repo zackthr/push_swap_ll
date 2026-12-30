@@ -11,7 +11,6 @@ void	pa(t_list **a, t_list **b)
 	*b = node2;
 	if (node2)
 		node2->previous = NULL;
-	write(1, "pa\n", 3);
 }
 
 void	pb(t_list **b, t_list **a)
@@ -25,5 +24,4 @@ void	pb(t_list **b, t_list **a)
 	*a = node2;
 	if (node2)
 		node2->previous = NULL;
-	write(1, "pb\n", 3);
 }

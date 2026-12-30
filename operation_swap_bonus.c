@@ -20,18 +20,15 @@ void	swap_operation(t_list *stack)
 void	sa(t_list *a)
 {
 	swap_operation(a);
-	write(1, "sa\n", 3);
 }
 
 void	sb(t_list *b)
 {
 	swap_operation(b);
-	write(1, "sb\n", 3);
 }
 
 void	ss(t_list *a, t_list *b)
 {
 	swap_operation(a);
 	swap_operation(b);
-	write(1, "ss\n", 3);
 }

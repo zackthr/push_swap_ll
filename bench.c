@@ -5,7 +5,7 @@ void	ft_bench(float disorder, t_count c, t_info *flag)
 	int	num1;
 	int	num2;
 
-	if (disorder > 0)
+	if (disorder > 0 && disorder != 10000)
 		disorder += 1;
 	num1 = (int)disorder / 100;
 	num2 = (((int)disorder / 10) % 10) * 10 + ((int)disorder % 10);
