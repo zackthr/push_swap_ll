@@ -1,5 +1,25 @@
 #include "push_swap.h"
 
+void    ft_rank(t_list *a)
+{
+    t_list  *current;
+    t_list  *compare;
+    int     rank;
+
+    current = a;
+    while (current)
+    {
+        current->rank = 0;
+        compare = a;
+        while (compare)
+        {
+            if (*current->value > *compare->value)
+                current->rank++;
+            compare = compare->next;
+        }
+        current = current->next;
+    }
+}
 void    pb(t_list **b, t_list **a)
 {
     t_list  *next;
@@ -88,6 +108,7 @@ void    rrr(t_list **a, t_list **b)
     reverse_rotate_operation(b);
     write (1, "rrr\n", 4);
 }
+
 #include "push_swap.h"
 #include <stdio.h>
 
@@ -96,7 +117,6 @@ int main ()
 
     t_list  *a;
     t_list  *b;
-    int     i;
 
     b = NULL;
     a = ft_lstnew(8);
@@ -106,7 +126,6 @@ int main ()
     ft_addback(&a, ft_lstnew(14));
     ft_addback(&a, ft_lstnew(2));
 
-    i = 0;
     printf("%.2f\n", compute_disorder(a));
     printf ("\n<----------------->\n");
     printf("%d\n", ft_lstsize(a));
@@ -116,11 +135,11 @@ int main ()
     // printf("b = %d\n", *b->next->value);
     // pa (&a, &b);
     // ra(&a);
-    rra(&a);
+    ft_rank(a);
+
     while (a)
     {
-        printf("index[%d] = %d\n", i, *a->value);
+        printf("%d[%d]\n", *a->value, a->rank);
         a = a->next;
-        i++;
     }
 }

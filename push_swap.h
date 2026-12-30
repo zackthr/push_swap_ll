@@ -8,7 +8,7 @@
 typedef struct  s_list
 {
     int     *value;
-    int     *rank;
+    int     rank;
     struct  s_list    *next;
     struct  s_list    *previous;
 }               t_list;
