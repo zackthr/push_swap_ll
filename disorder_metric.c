@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder_metric.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:32:34 by zatahri           #+#    #+#             */
-/*   Updated: 2026/12/31 13:32:35 by zatahri          ###   ########.fr       */
+/*   Updated: 2026/12/31 14:59:18 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,5 @@ float	compute_disorder(t_list *a)
 	}
 	if (total_pairs == 0)
 		return (0.0);
-	return ((double)mistakes / total_pairs);
+	return ((float)mistakes / total_pairs);
 }
