@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   algorithm.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/31 13:25:50 by ymoussao          #+#    #+#             */
+/*   Updated: 2026/12/31 13:30:06 by ymoussao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	ft_three_sort(t_list **a, t_count *count, float disorder)
 {
 	if (disorder == 0)
 		return ;
-	else if (disorder >= 1)
+	else if (disorder == 1)
 	{
 		sa(*a, count);
 		rra(a, count);
