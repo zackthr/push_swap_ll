@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 09:04:22 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:22:43 by ymoussao         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:18:41 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,12 +97,12 @@ int	ft_parse_helper(t_list **a, char *arg)
 	return (1);
 }
 
-int	ft_parse(t_list **a, t_info *flag, char **argv, int size)
+int	ft_parse(t_list **a, t_info *flag, char **argv, int argc)
 {
 	int	i;
 
 	i = 1;
-	while (i < size)
+	while (i < argc)
 	{
 		if (!ft_flag(argv[i], flag))
 		{

@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:24:27 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:24:28 by ymoussao         ###   ########.fr       */
+/*   Updated: 2026/12/31 14:18:50 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int					ft_isduplicate(long result, t_list *a);
 int					ft_atoi(char *arg, t_list **a);
 int					ft_flag(char *argv, t_info *flag);
 int					ft_flag_check(char *str1, char *str2, t_info *flag);
-int					ft_parse(t_list **a, t_info *flag, char **argv, int size);
+int					ft_parse(t_list **a, t_info *flag, char **argv, int argc);
 int					ft_parse_helper(t_list **a, char *arg);
 
 int					*ft_copy(int value);
