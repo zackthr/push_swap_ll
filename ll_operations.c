@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:21:52 by ymoussao          #+#    #+#             */
-/*   Updated: 2027/01/01 16:48:02 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:17:37 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,11 @@ t_list	*ft_lstnew(int value)
 	if (!node)
 		return (NULL);
 	node->value = ft_copy(value);
+	if (!node->value)
+	{
+		free(node);
+		return (NULL);
+	}
 	node->rank = NULL;
 	node->next = NULL;
 	node->previous = NULL;

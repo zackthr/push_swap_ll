@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:32 by ymoussao          #+#    #+#             */
-/*   Updated: 2027/01/01 16:07:40 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:16:53 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ int	*ft_copy(int value)
 	int	*copy;
 
 	copy = malloc(sizeof(int));
+	if (!copy)
+		return (NULL);
 	*copy = value;
 	return (copy);
 }
