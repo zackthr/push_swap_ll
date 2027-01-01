@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:08 by ymoussao          #+#    #+#             */
-/*   Updated: 2027/01/01 15:57:48 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:20:58 by zatahri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,9 @@ char	**ft_split(char *s, char c)
 
 	if (!s || !s[0])
 		return (NULL);
-	size = ft_count(s, ' ');
+	size = ft_count(s, c);
+	if (size == 0)
+		return (NULL);
 	arr = malloc((size + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
