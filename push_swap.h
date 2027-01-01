@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:24:27 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 14:18:50 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:36:49 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void				ft_bench(float disorder, t_count count, t_info *flag);
 void				ft_bench_adaptive(t_info *flag);
 
 int					ft_count(char *s, char c);
-void				ft_free(char **p, size_t l);
+void				ft_free(char **p);
 int					ft_split_helper(char **arr, char *s, char c);
 char				**ft_split(char *s, char c);
 char				*ft_substr(char *s, int start, size_t len);
@@ -104,10 +104,6 @@ void				rra(t_list **a, t_count *count);
 void				rrb(t_list **b, t_count *count);
 void				rrr(t_list **a, t_list **b, t_count *count);
 
-void				algorithm_insertion(t_list **a, t_list **b, t_count *count,
-						float disorder);
-void				ft_correct_position(t_list **a, t_list **b, int r,
-						t_count *count);
 int					ft_offset(int size);
 void				ft_halfsort(t_list **a, t_list **b, int offset,
 						t_count *count);
@@ -123,7 +119,7 @@ void				ft_radix_helper(t_list **a, t_list **b, t_count *count,
 int					ft_minimum_sort(t_list **a, t_list **b, t_count *count,
 						float disorder);
 void				half_sort(t_list **a, t_list **b, t_count *count,
-						int max_rank);
+						int min_rank);
 void				ft_three_sort(t_list **a, t_count *count, float disorder);
 
 void				ft_stack_rotate(t_list **a, t_list **b, int index,

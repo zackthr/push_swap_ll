@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:45 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:23:46 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:47:43 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ int	*ft_copy(int value)
 	int	*copy;
 
 	copy = malloc(sizeof(int));
+	if (!copy)
+		return (NULL);
 	*copy = value;
 	return (copy);
 }
@@ -97,5 +99,5 @@ void	ft_stack_free(t_list **a)
 		free(*a);
 		*a = next;
 	}
-	a = NULL;
+	*a = NULL;
 }

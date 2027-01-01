@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:24:24 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:24:25 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:08:42 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ typedef struct s_list
 }					t_list;
 
 int					ft_count(char *s, char c);
-void				ft_free(char **p, size_t l);
+void				ft_free(char **p);
 int					ft_split_helper(char **arr, char *s, char c);
 char				**ft_split(char *s, char c);
 char				*ft_substr(char *s, int start, size_t len);
@@ -43,6 +43,8 @@ int					*ft_copy(int value);
 int					ft_strlen(char *str);
 void				ft_rank(t_list *a);
 int					ft_message_check(char *s1, char *s2);
+
+void				ft_stack_free(t_list **stack);
 void				ft_free_all(t_list **a, char *ops, char *buffer,
 						char *message);
 

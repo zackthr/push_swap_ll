@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:32 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:23:33 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:07:40 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,35 +44,6 @@ int	ft_message_check(char *s1, char *s2)
 	if (s1[i] == '\0' && s2[i] == '\0')
 		return (1);
 	return (0);
-}
-
-void	ft_free_all(t_list **a, char *ops, char *buffer, char *message)
-{
-	t_list	*next;
-	int		i;
-	int		fd;
-
-	free(ops);
-	free(buffer);
-	while (*a)
-	{
-		next = (*a)->next;
-		free((*a)->value);
-		free((*a)->rank);
-		free(*a);
-		*a = next;
-	}
-	a = NULL;
-	fd = 1;
-	if (ft_message_check("Error\n", message))
-		fd = 2;
-	i = 0;
-	while (message[i])
-	{
-		write(fd, &message[i], 1);
-		i++;
-	}
-	exit(0);
 }
 
 int	ft_strlen(char *str)

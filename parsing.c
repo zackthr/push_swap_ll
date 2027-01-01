@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 09:04:22 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 14:18:41 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 15:53:55 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,12 @@ int	ft_atoi(char *arg, t_list **a)
 			sign = -sign;
 		i++;
 	}
+	if (!(arg[i] >= '0' && arg[i] <= '9'))
+		return (0);
 	while (arg[i] >= '0' && arg[i] <= '9')
 		result = result * 10 + (arg[i++] - '0');
+	if (i > 11)
+		return (0);
 	if (arg[i] == '\0' && !ft_isduplicate((result * sign), *a))
 		ft_addback(a, ft_lstnew(result * sign));
 	else
@@ -81,7 +85,7 @@ int	ft_parse_helper(t_list **a, char *arg)
 
 	j = 0;
 	array = ft_split(arg, ' ');
-	if (!array)
+	if (!array || !array[0])
 		return (0);
 	while (array[j])
 	{
@@ -89,11 +93,11 @@ int	ft_parse_helper(t_list **a, char *arg)
 			j++;
 		else
 		{
-			ft_free(array, j);
+			ft_free(array);
 			return (0);
 		}
 	}
-	ft_free(array, j);
+	ft_free(array);
 	return (1);
 }
 

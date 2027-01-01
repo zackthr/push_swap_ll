@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:21:28 by ymoussao          #+#    #+#             */
-/*   Updated: 2027/01/01 14:46:00 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:15:06 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,5 @@ void	ft_bench_adaptive(t_info *flag)
 	else if (flag->medium == 1)
 		ft_printf("[bench] strategy: Adaptive / O(n√n)\n");
 	else if (flag->complex == 1)
-		ft_printf("[bench] strategy: Adaptive / (n log n)\n");
+		ft_printf("[bench] strategy: Adaptive / O(n log n)\n");
 }

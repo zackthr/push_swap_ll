@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:08 by ymoussao          #+#    #+#             */
-/*   Updated: 2027/01/01 14:42:56 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 15:57:48 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,12 @@ int	ft_count(char *s, char c)
 	return (count);
 }
 
-void	ft_free(char **p, size_t l)
+void	ft_free(char **p)
 {
 	size_t	i;
 
 	i = 0;
-	while (i <= l)
+	while (p[i])
 	{
 		free(p[i]);
 		i++;
@@ -83,14 +83,14 @@ int	ft_split_helper(char **arr, char *s, char c)
 		if (start < i)
 		{
 			arr[j++] = ft_substr(s, start, i - start);
+			arr[j] = NULL;
 			if (!arr[j - 1])
 			{
-				ft_free(arr, j - 1);
+				ft_free(arr);
 				return (0);
 			}
 		}
 	}
-	arr[j] = NULL;
 	return (1);
 }
 

@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:21:33 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:21:34 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:08:57 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,10 @@ void	ft_execute(t_list **a, t_list **b, char *ops)
 			operation[j++] = ops[i++];
 		operation[j] = '\0';
 		if (ops[i] != '\n' || !ft_execute_operation(a, b, operation))
-			ft_free_all(a, NULL, ops, "Error\n");
+		{
+			ft_stack_free(b);
+			ft_free_all(a, operation, ops, "Error\n");
+		}
 		i++;
 	}
 	free(operation);

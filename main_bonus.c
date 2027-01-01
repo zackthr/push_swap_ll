@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:22:03 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:22:04 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:11:20 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@ void	ft_checker(t_list *a, t_list *b)
 
 	tmp = a;
 	if (ft_lstsize(b) != 0)
+	{
+		ft_stack_free(&b);
 		ft_free_all(&a, NULL, NULL, "KO\n");
+	}
 	while (a->next)
 	{
 		if (*a->rank > *a->next->rank)

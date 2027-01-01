@@ -11,11 +11,11 @@ ARFLAGS = rcs
 SRCS = operation_push.c operation_rotate.c operation_rerotate.c operation_swap.c \
 		parsing.c disorder_metric.c algorithm_simple.c ll_operations.c utils.c \
 		algorithm_medium.c algorithm_complex.c push_swap.c algorithm.c bench.c \
-		algorithm.c split.c main.c
+		split.c main.c
 
-SRCS_BONUS = checker.c ll_operations_bonus.c operation_push_bonus.c operation_rerotate_bonus.c \
+SRCS_BONUS = checker_bonus.c ll_operations_bonus.c operation_push_bonus.c operation_rerotate_bonus.c \
 				operation_rotate_bonus.c operation_swap_bonus.c parsing_bonus.c split_bonus.c \
-				utils_bonus.c main_bonus.c
+				utils_bonus.c main_bonus.c free_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -48,5 +48,5 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
 .SECONDARY: $(OBJS) $(OBJS_BONUS)

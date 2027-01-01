@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operation_rerotate_bonus.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:33:34 by zatahri           #+#    #+#             */
-/*   Updated: 2026/12/31 13:33:35 by zatahri          ###   ########.fr       */
+/*   Updated: 2027/01/01 15:33:39 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,9 @@
 void	reverse_rotate_operation(t_list **stack)
 {
 	t_list	*tail;
-	t_list	*head;
 
 	if (!*stack || !((*stack)->next))
 		return ;
-	head = *stack;
 	tail = ft_lstlast(*stack);
 	tail->previous->next = NULL;
 	(*stack)->previous = tail;
