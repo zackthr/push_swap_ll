@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ll_operations_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:33:10 by zatahri           #+#    #+#             */
-/*   Updated: 2026/12/31 13:33:11 by zatahri          ###   ########.fr       */
+/*   Updated: 2027/01/01 14:44:08 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ t_list	*ft_lstnew(int value)
 	if (!node)
 		return (NULL);
 	node->value = ft_copy(value);
+	node->rank = NULL;
 	node->next = NULL;
 	node->previous = NULL;
 	return (node);

@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:23:08 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 13:23:09 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 14:42:56 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	ft_free(char **p, size_t l)
 	size_t	i;
 
 	i = 0;
-	while (i < l)
+	while (i <= l)
 	{
 		free(p[i]);
 		i++;

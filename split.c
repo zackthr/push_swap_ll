@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:34:27 by zatahri           #+#    #+#             */
-/*   Updated: 2026/12/31 13:34:28 by zatahri          ###   ########.fr       */
+/*   Updated: 2027/01/01 14:37:27 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	ft_free(char **p, size_t l)
 	size_t	i;
 
 	i = 0;
-	while (i < l)
+	while (i <= l)
 	{
 		free(p[i]);
 		i++;

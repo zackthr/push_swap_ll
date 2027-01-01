@@ -6,7 +6,7 @@
 /*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:21:28 by ymoussao          #+#    #+#             */
-/*   Updated: 2026/12/31 15:20:59 by ymoussao         ###   ########.fr       */
+/*   Updated: 2027/01/01 14:46:00 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_bench(float disorder, t_count c, t_info *flag)
 	int	num1;
 	int	num2;
 
-	if (disorder > 0 && disorder != 10000)
+	if (disorder > 0 && disorder < 1999)
 		disorder += 1;
 	num1 = (int)disorder / 100;
 	num2 = (((int)disorder / 10) % 10) * 10 + ((int)disorder % 10);
@@ -34,8 +34,8 @@ void	ft_bench(float disorder, t_count c, t_info *flag)
 	else if (flag->complex == 1)
 		ft_printf("[bench] strategy: Complex / O(n log n)\n");
 	ft_printf("[bench] total_ops: %d\n", c.total);
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d \n", c.sa, c.sb, c.ss, c.pa,
-		c.pb);
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d \n", c.sa, c.sb,
+		c.ss, c.pa, c.pb);
 	ft_printf("[bench] ra: %d rb: %d rr: %d ", c.ra, c.rb, c.rr);
 	ft_printf("rra: %d rrb: %d rrr: %d\n", c.rra, c.rrb, c.rrr);
 }

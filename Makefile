@@ -44,8 +44,9 @@ clean:
 	rm -rf $(OBJS) $(OBJS_BONUS)
 
 fclean: clean
-	rm -rf $(NAME) $(NAME_BONUS)
+	rm -rf $(NAME) $(NAME_BONUS) $(PROGRAM) $(BONUS)
 
 re: fclean all
 
 .PHONY: all clean fclean re
+.SECONDARY: $(OBJS) $(OBJS_BONUS)

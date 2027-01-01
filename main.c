@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zatahri <zatahri@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: ymoussao <ymoussao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 13:33:24 by zatahri           #+#    #+#             */
-/*   Updated: 2026/12/31 13:33:25 by zatahri          ###   ########.fr       */
+/*   Updated: 2027/01/01 14:37:08 by ymoussao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	main(int argc, char **argv)
 	{
 		if (flag.bench == 1)
 			ft_bench((flag.disorder * 10000), count, &flag);
+		ft_stack_free(&a);
 		return (0);
 	}
 	ft_push_swap(&a, &b, &count, &flag);
